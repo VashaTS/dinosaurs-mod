@@ -130,6 +130,10 @@ public class GuideBookScreen extends Screen {
 		this.goTo(Location.itemList(), true);
 	}
 
+	public void openDropList() {
+		this.goTo(Location.dropList(), true);
+	}
+
 	public void openSettings() {
 		this.goTo(Location.settings(), true);
 	}
@@ -209,7 +213,8 @@ public class GuideBookScreen extends Screen {
 		switch (this.location.section()) {
 			case INDEX -> this.drawIndex(graphics, mouseX, mouseY);
 			case DINO_LIST -> this.drawList(graphics, mouseX, mouseY, Component.translatable("book.dinosaurs.category.dinosaurs"), this.contents.dinoEntries());
-			case ITEM_LIST -> this.drawList(graphics, mouseX, mouseY, Component.translatable("book.dinosaurs.category.items"), this.contents.itemEntries());
+			case ITEM_LIST -> this.drawList(graphics, mouseX, mouseY, Component.translatable("book.dinosaurs.category.items"), this.contents.craftedEntries());
+			case DROP_LIST -> this.drawList(graphics, mouseX, mouseY, Component.translatable("book.dinosaurs.category.drops"), this.contents.dropEntries());
 			case SETTINGS -> this.drawSettings(graphics);
 			case ENTRY -> this.drawEntry(graphics, mouseX, mouseY);
 		}
@@ -860,7 +865,8 @@ public class GuideBookScreen extends Screen {
 			width(font, errors, lang, key, bold(Component.translatable("book.dinosaurs." + key)), 1);
 		}
 		listFits(font, errors, lang, "list.dinosaurs", Component.translatable("book.dinosaurs.category.dinosaurs"), contents.dinoEntries());
-		listFits(font, errors, lang, "list.items", Component.translatable("book.dinosaurs.category.items"), contents.itemEntries());
+		listFits(font, errors, lang, "list.items", Component.translatable("book.dinosaurs.category.items"), contents.craftedEntries());
+		listFits(font, errors, lang, "list.drops", Component.translatable("book.dinosaurs.category.drops"), contents.dropEntries());
 		for (Category category : contents.categories()) {
 			width(font, errors, lang, "category." + category.id(), category.title(), 2, PAGE_W - 18);
 		}

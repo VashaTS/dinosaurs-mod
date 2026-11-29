@@ -5,22 +5,22 @@
     "H": {
       "item": "dinosaurs:brachiosaurus_hide"
     },
-    "L": {
-      "item": "minecraft:leather"
+    "C": {
+      "item": "dinosaurs:parasaurolophus_crest"
     },
     "S": {
       "item": "minecraft:string"
     },
-    "C": {
-      "item": "dinosaurs:parasaurolophus_crest"
+    "M": {
+      "item": "minecraft:saddle"
     },
     "I": {
       "item": "minecraft:iron_ingot"
     }
   },
   "pattern": [
-    "HLH",
-    "SCS",
+    "HCH",
+    "SMS",
     " I "
   ],
   "result": {

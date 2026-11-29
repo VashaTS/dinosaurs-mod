@@ -27,14 +27,27 @@ public class TRexSkullHelmetItem extends Item implements Equipable {
 		super(properties);
 	}
 
+	/** Stats of this helmet tier (the Dragon Skull Helmet overrides them). Called from the instance initializer. */
+	protected double armor() {
+		return ARMOR;
+	}
+
+	protected double toughness() {
+		return TOUGHNESS;
+	}
+
+	protected double knockbackResistance() {
+		return KNOCKBACK_RESISTANCE;
+	}
+
 	private static final java.util.UUID HELMET_UUID = java.util.UUID.fromString("2AD3F246-FEE1-4E67-B886-69FD380BB150");
 	private final com.google.common.collect.Multimap<net.minecraft.world.entity.ai.attributes.Attribute, AttributeModifier> modifiers;
 
 	{
 		var b = com.google.common.collect.ImmutableMultimap.<net.minecraft.world.entity.ai.attributes.Attribute, AttributeModifier>builder();
-		b.put(Attributes.ARMOR, new AttributeModifier(HELMET_UUID, "Armor modifier", ARMOR, AttributeModifier.Operation.ADDITION));
-		b.put(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(HELMET_UUID, "Armor toughness", TOUGHNESS, AttributeModifier.Operation.ADDITION));
-		b.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(HELMET_UUID, "Armor knockback resistance", KNOCKBACK_RESISTANCE, AttributeModifier.Operation.ADDITION));
+		b.put(Attributes.ARMOR, new AttributeModifier(HELMET_UUID, "Armor modifier", this.armor(), AttributeModifier.Operation.ADDITION));
+		b.put(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(HELMET_UUID, "Armor toughness", this.toughness(), AttributeModifier.Operation.ADDITION));
+		b.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(HELMET_UUID, "Armor knockback resistance", this.knockbackResistance(), AttributeModifier.Operation.ADDITION));
 		this.modifiers = b.build();
 	}
 

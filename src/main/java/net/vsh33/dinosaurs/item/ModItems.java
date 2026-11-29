@@ -49,6 +49,8 @@ public final class ModItems {
 	// Unique drops of the passive dinosaurs -> Dinosaur Saddle
 	public static final Item BRACHIOSAURUS_HIDE = register("brachiosaurus_hide", Item::new, new Item.Properties());
 	public static final Item PARASAUROLOPHUS_CREST = register("parasaurolophus_crest", Item::new, new Item.Properties());
+	/** Triceratops Horn (1.7.3): unique Triceratops drop (killed by a player: 20%, +5% per Looting level). Repairs the Dragon Skull Helmet. */
+	public static final Item TRICERATOPS_HORN = register("triceratops_horn", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 	public static final Item DINOSAUR_SADDLE = register("dinosaur_saddle", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
 	/**
@@ -68,6 +70,16 @@ public final class ModItems {
 	 */
 	public static final Item T_REX_SKULL_HELMET = register("t_rex_skull_helmet", TRexSkullHelmetItem::new, new Item.Properties()
 			.durability(11 * 46)
+			.fireResistant()
+			.rarity(Rarity.EPIC));
+
+	// Dragon Skull Helmet (1.7.3): the T-Rex Skull Helmet upgraded on the smithing table with the Dinosaur Upgrade template
+	// and a Dragon Head (smithing transform, so enchantments, name and damage carry over).
+	/** Netherite ingot or a Triceratops Horn repair the Dragon Skull Helmet (#dinosaurs:repairs_dragon_skull_helmet). */
+	public static final TagKey<Item> REPAIRS_DRAGON_SKULL_HELMET = TagKey.create(Registries.ITEM, Dinosaurs.id("repairs_dragon_skull_helmet"));
+	/** 5 armor, 5 toughness, 0.3 knockback resistance, 52 x 11 = 572 durability, enchantability 22 (see DragonSkullHelmetItem). */
+	public static final Item DRAGON_SKULL_HELMET = register("dragon_skull_helmet", DragonSkullHelmetItem::new, new Item.Properties()
+			.durability(11 * 52)
 			.fireResistant()
 			.rarity(Rarity.EPIC));
 
