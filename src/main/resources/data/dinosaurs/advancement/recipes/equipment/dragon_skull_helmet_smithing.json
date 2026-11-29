@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_template": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "dinosaurs:dinosaur_upgrade_smithing_template"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "dinosaurs:dragon_skull_helmet_smithing"
+      }
+    },
+    "has_skull_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "dinosaurs:t_rex_skull_helmet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_template",
+      "has_skull_helmet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dinosaurs:dragon_skull_helmet_smithing"
+    ]
+  }
+}

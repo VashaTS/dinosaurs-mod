@@ -195,9 +195,9 @@ public class ClientSmokeTest implements ClientModInitializer {
 		trims();
 		check(computeServer(s -> s.getRecipeManager().byKey(Dinosaurs.id("guide_book")).isPresent()), "guide book recipe loaded");
 		long recipes = computeServer(s -> s.getRecipeManager().getRecipes().stream().filter(r -> r.id().getNamespace().equals("dinosaurs")).count());
-		check(recipes == 14, "dinosaurs recipes loaded: " + recipes);
+		check(recipes == 15, "dinosaurs recipes loaded: " + recipes);
 		long adv = computeServer(s -> s.getAdvancements().getAllAdvancements().stream().filter(a -> a.id().getNamespace().equals("dinosaurs")).count());
-		check(adv == 17, "dinosaurs advancements loaded: " + adv);
+		check(adv == 18, "dinosaurs advancements loaded: " + adv);
 		cmd("time set noon");
 		cmd("weather clear");
 		cmd("gamerule doMobSpawning false");

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft:dragon_head"
+  },
+  "base": {
+    "item": "dinosaurs:t_rex_skull_helmet"
+  },
+  "result": {
+    "id": "dinosaurs:dragon_skull_helmet"
+  },
+  "template": {
+    "item": "dinosaurs:dinosaur_upgrade_smithing_template"
+  }
+}

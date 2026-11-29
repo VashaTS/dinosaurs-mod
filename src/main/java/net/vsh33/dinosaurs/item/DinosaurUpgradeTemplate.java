@@ -9,7 +9,7 @@ import net.vsh33.dinosaurs.Dinosaurs;
 
 /**
  * The Dinosaur Upgrade smithing template. Like the Netherite Upgrade, with its own tooltip and empty-slot icons:
- * the base slot cycles chestplate / leggings / boots, the addition slot the three trophies.
+ * the base slot cycles chestplate / leggings / boots / helmet, the addition slot the three trophies and the Dragon Head (1.7.3).
  */
 public final class DinosaurUpgradeTemplate {
 	private static Component text(String key) {
@@ -24,9 +24,9 @@ public final class DinosaurUpgradeTemplate {
 				text("base_slot_description"),
 				text("additions_slot_description"),
 				List.of(ResourceLocation.withDefaultNamespace("item/empty_armor_slot_chestplate"), ResourceLocation.withDefaultNamespace("item/empty_armor_slot_leggings"),
-						ResourceLocation.withDefaultNamespace("item/empty_armor_slot_boots")),
+						ResourceLocation.withDefaultNamespace("item/empty_armor_slot_boots"), ResourceLocation.withDefaultNamespace("item/empty_armor_slot_helmet")),
 				List.of(Dinosaurs.id("item/empty_slot/megalodon_tooth"), Dinosaurs.id("item/empty_slot/parasaurolophus_crest"),
-						Dinosaurs.id("item/empty_slot/raptor_claw")));
+						Dinosaurs.id("item/empty_slot/raptor_claw"), Dinosaurs.id("item/empty_slot/dragon_head")));
 	}
 
 	private DinosaurUpgradeTemplate() {
