@@ -23,9 +23,9 @@ public final class DinosaurUpgradeTemplate {
 				text("base_slot_description"),
 				text("additions_slot_description"),
 				List.of(Identifier.withDefaultNamespace("container/slot/chestplate"), Identifier.withDefaultNamespace("container/slot/leggings"),
-						Identifier.withDefaultNamespace("container/slot/boots")),
+						Identifier.withDefaultNamespace("container/slot/boots"), Identifier.withDefaultNamespace("container/slot/helmet")),
 				List.of(Dinosaurs.id("container/slot/megalodon_tooth"), Dinosaurs.id("container/slot/parasaurolophus_crest"),
-						Dinosaurs.id("container/slot/raptor_claw")),
+						Dinosaurs.id("container/slot/raptor_claw"), Dinosaurs.id("container/slot/dragon_head")),
 				properties);
 	}
 

@@ -29,6 +29,7 @@ public final class GuideBookContents {
 		INDEX,
 		DINO_LIST,
 		ITEM_LIST,
+		DROP_LIST,
 		SETTINGS,
 		ENTRY
 	}
@@ -44,6 +45,11 @@ public final class GuideBookContents {
 
 		public static Location itemList() {
 			return new Location(Section.ITEM_LIST, null);
+		}
+
+		/** 1.7.3: second list spread, the drops and materials (the item list no longer fits two pages). */
+		public static Location dropList() {
+			return new Location(Section.DROP_LIST, null);
 		}
 
 		public static Location settings() {
@@ -130,7 +136,8 @@ public final class GuideBookContents {
 	/** Items any of which can be the third ingredient of the guide book (tag {@code #dinosaurs:guide_book_trophies}). */
 	public static List<ItemStack> trophies() {
 		return List.of(new ItemStack(ModItems.PARASAUROLOPHUS_CREST), new ItemStack(ModItems.BRACHIOSAURUS_HIDE),
-				new ItemStack(ModItems.RAPTOR_CLAW), new ItemStack(ModItems.T_REX_TOOTH), new ItemStack(ModItems.MEGALODON_TOOTH));
+				new ItemStack(ModItems.RAPTOR_CLAW), new ItemStack(ModItems.T_REX_TOOTH), new ItemStack(ModItems.MEGALODON_TOOTH),
+				new ItemStack(ModItems.TRICERATOPS_HORN));
 	}
 
 	public static GuideBookContents create() {
@@ -142,7 +149,7 @@ public final class GuideBookContents {
 				dino("velociraptor", ModEntities.VELOCIRAPTOR, bone, new ItemStack(ModItems.RAPTOR_CLAW)),
 				dino("spinosaurus", ModEntities.SPINOSAURUS, dinoBones, meal),
 				dino("megalodon", ModEntities.MEGALODON, bone, meal, new ItemStack(ModItems.MEGALODON_TOOTH)),
-				dino("triceratops", ModEntities.TRICERATOPS, dinoBones, meal),
+				dino("triceratops", ModEntities.TRICERATOPS, dinoBones, meal, new ItemStack(ModItems.TRICERATOPS_HORN)),
 				dino("stegosaurus", ModEntities.STEGOSAURUS, dinoBones, meal),
 				dino("ankylosaurus", ModEntities.ANKYLOSAURUS, dinoBones, meal),
 				dino("brachiosaurus", ModEntities.BRACHIOSAURUS, dinoBones, meal, new ItemStack(ModItems.BRACHIOSAURUS_HIDE)),
@@ -154,8 +161,8 @@ public final class GuideBookContents {
 				ModItems.RAPTOR_CLAW, ModItems.T_REX_TOOTH, ModItems.RAPTOR_CLAW,
 				null, ModItems.MEGALODON_TOOTH, null);
 		RecipeGrid saddle = shaped(new ItemStack(ModItems.DINOSAUR_SADDLE),
-				ModItems.BRACHIOSAURUS_HIDE, Items.LEATHER, ModItems.BRACHIOSAURUS_HIDE,
-				Items.STRING, ModItems.PARASAUROLOPHUS_CREST, Items.STRING,
+				ModItems.BRACHIOSAURUS_HIDE, ModItems.PARASAUROLOPHUS_CREST, ModItems.BRACHIOSAURUS_HIDE,
+				Items.STRING, Items.SADDLE, Items.STRING,
 				null, Items.IRON_INGOT, null);
 		RecipeGrid collar = shaped(new ItemStack(ModItems.DINO_COLLAR),
 				ModItems.T_REX_TOOTH, ModItems.T_REX_TOOTH, ModItems.T_REX_TOOTH,
@@ -179,6 +186,7 @@ public final class GuideBookContents {
 		RecipeGrid chestplate = smithing(ModItems.DINOSAUR_CHESTPLATE, Items.NETHERITE_CHESTPLATE, ModItems.MEGALODON_TOOTH);
 		RecipeGrid leggings = smithing(ModItems.DINOSAUR_LEGGINGS, Items.NETHERITE_LEGGINGS, ModItems.PARASAUROLOPHUS_CREST);
 		RecipeGrid boots = smithing(ModItems.DINOSAUR_BOOTS, Items.NETHERITE_BOOTS, ModItems.RAPTOR_CLAW);
+		RecipeGrid dragonHelmet = smithing(ModItems.DRAGON_SKULL_HELMET, ModItems.T_REX_SKULL_HELMET, Items.DRAGON_HEAD);
 		ItemStack armorIcon = new ItemStack(ModItems.DINOSAUR_CHESTPLATE);
 		Entry armor = new Entry("dinosaur_armor", armorIcon, Component.translatable("book.dinosaurs.title.dinosaur_armor"),
 				Component.translatable("book.dinosaurs.item.dinosaur_armor"), null, null, List.of(), List.of(chestplate, leggings, boots),
@@ -191,6 +199,7 @@ public final class GuideBookContents {
 				item("dinosaur_saddle", ModItems.DINOSAUR_SADDLE, List.of(saddle), List.of()),
 				item("dino_collar", ModItems.DINO_COLLAR, List.of(collar), List.of()),
 				item("t_rex_skull_helmet", ModItems.T_REX_SKULL_HELMET, List.of(helmet), List.of(), helmetStats()),
+				item("dragon_skull_helmet", ModItems.DRAGON_SKULL_HELMET, List.of(dragonHelmet), List.of(), dragonHelmetStats()),
 				armor,
 				item("dinosaur_upgrade_smithing_template", t, List.of(upgrade, upgradeCopy), List.of()),
 				item("dinosaur_bone_bow", ModItems.DINOSAUR_BONE_BOW, List.of(boneBow), List.of(), bowStats()),
@@ -203,6 +212,7 @@ public final class GuideBookContents {
 				item("raptor_claw", ModItems.RAPTOR_CLAW, List.of(amulet, claw), List.of(ModEntities.VELOCIRAPTOR)),
 				item("megalodon_tooth", ModItems.MEGALODON_TOOTH, List.of(amulet, chestplate), List.of(ModEntities.MEGALODON)),
 				item("brachiosaurus_hide", ModItems.BRACHIOSAURUS_HIDE, List.of(saddle, leather), List.of(ModEntities.BRACHIOSAURUS)),
+				item("triceratops_horn", ModItems.TRICERATOPS_HORN, List.of(guideBookRecipe()), List.of(ModEntities.TRICERATOPS)),
 				item("parasaurolophus_crest", ModItems.PARASAUROLOPHUS_CREST, List.of(saddle, leggings), List.of(ModEntities.PARASAUROLOPHUS)));
 
 		List<Category> categories = List.of(
@@ -210,6 +220,8 @@ public final class GuideBookContents {
 						Component.translatable("book.dinosaurs.category.dinosaurs")),
 				new Category("items", Location.itemList(), new ItemStack(ModItems.AMULET_OF_DINO_PROTECTION),
 						Component.translatable("book.dinosaurs.category.items")),
+				new Category("drops", Location.dropList(), new ItemStack(ModItems.T_REX_TOOTH),
+						Component.translatable("book.dinosaurs.category.drops")),
 				new Category("settings", Location.settings(), new ItemStack(Items.REDSTONE),
 						Component.translatable("book.dinosaurs.category.settings")));
 
@@ -221,6 +233,9 @@ public final class GuideBookContents {
 		}
 		order.add(Location.itemList());
 		for (Entry entry : items) {
+			if (entry.id().equals(FIRST_DROP)) {
+				order.add(Location.dropList());
+			}
 			order.add(Location.entry(entry.id()));
 		}
 		order.add(Location.settings());
@@ -251,6 +266,28 @@ public final class GuideBookContents {
 
 	public List<Entry> itemEntries() {
 		return itemEntries;
+	}
+
+	/** First entry of the "Trophies & Materials" list; the entries before it are the crafted items. */
+	public static final String FIRST_DROP = "dinosaur_bones";
+
+	private int dropStart() {
+		for (int i = 0; i < itemEntries.size(); i++) {
+			if (itemEntries.get(i).id().equals(FIRST_DROP)) {
+				return i;
+			}
+		}
+		return itemEntries.size();
+	}
+
+	/** Crafted items (Items list). */
+	public List<Entry> craftedEntries() {
+		return itemEntries.subList(0, dropStart());
+	}
+
+	/** Drops and materials (Trophies & Materials list). */
+	public List<Entry> dropEntries() {
+		return itemEntries.subList(dropStart(), itemEntries.size());
 	}
 
 	public List<Location> readingOrder() {
@@ -340,6 +377,11 @@ public final class GuideBookContents {
 	 */
 	public static List<StatRow> helmetStats() {
 		return armorTable(new ItemStack(ModItems.T_REX_SKULL_HELMET), STATS_REFERENCE, EquipmentSlot.HEAD);
+	}
+
+	/** Dragon Skull Helmet (1.7.3) vs. netherite helmet. */
+	public static List<StatRow> dragonHelmetStats() {
+		return armorTable(new ItemStack(ModItems.DRAGON_SKULL_HELMET), STATS_REFERENCE, EquipmentSlot.HEAD);
 	}
 
 	/** Dinosaur Chestplate vs. netherite chestplate (the other pieces differ the same way, see the entry text). */

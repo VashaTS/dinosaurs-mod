@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "dinosaurs:dinosaur_bone_bow",
-    "dinosaurs:t_rex_skull_helmet"
+    "dinosaurs:t_rex_skull_helmet",
+    "dinosaurs:dragon_skull_helmet"
   ]
 }

@@ -75,7 +75,7 @@ public class CollarScreenshotTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (TrimScreenshotTest.ONLY) {
+		if (TrimScreenshotTest.ONLY || TriceratopsUpdateScreenshotTest.ONLY) {
 			return; // -PtrimOnly run: only the trim screenshots
 		}
 		if (XaeroRadarScreenshotTest.ONLY || ClawScreenshotTest.ONLY || MegalodonScreenshotTest.ONLY) {
