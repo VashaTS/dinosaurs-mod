@@ -134,6 +134,13 @@ tasks.matching { it.name == "runClientGameTest" }.configureEach {
 	if (project.findProperty("trimShots")) {
 		systemProperty "dinosaurs.trimShots", project.property("trimShots")
 	}
+	// -PtricOnly=true: run only the 1.7.3 saddle / Triceratops Horn / Dragon Skull Helmet screenshot test. -PtricShots=dir (default /workspace/dino-173).
+	if (project.findProperty("tricOnly")) {
+		systemProperty "dinosaurs.tricOnly", "true"
+	}
+	if (project.findProperty("tricShots")) {
+		systemProperty "dinosaurs.tricShots", project.property("tricShots")
+	}
 }
 
 if (project.findProperty("xaeroJar")) {

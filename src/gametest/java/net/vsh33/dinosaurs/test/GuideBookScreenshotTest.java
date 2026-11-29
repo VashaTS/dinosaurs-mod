@@ -34,7 +34,7 @@ public class GuideBookScreenshotTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (TrimScreenshotTest.ONLY) {
+		if (TrimScreenshotTest.ONLY || TriceratopsUpdateScreenshotTest.ONLY) {
 			return; // -PtrimOnly run: only the trim screenshots
 		}
 		if (XaeroRadarScreenshotTest.ONLY || ClawScreenshotTest.ONLY || CollarScreenshotTest.ONLY || MegalodonScreenshotTest.ONLY) {
@@ -114,6 +114,8 @@ public class GuideBookScreenshotTest implements FabricClientGameTest {
 			onScreen(context, s -> s.openEntry(entry.id()));
 			shot(context, "item-" + entry.id() + "-" + lang);
 		}
+		onScreen(context, GuideBookScreen::openDropList);
+		shot(context, "drops-" + lang);
 		onScreen(context, GuideBookScreen::openSettings);
 		shot(context, "settings-" + lang);
 		context.runOnClient(mc -> mc.gui.setScreen(null));

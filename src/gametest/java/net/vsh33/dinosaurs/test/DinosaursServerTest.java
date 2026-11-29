@@ -190,7 +190,8 @@ public class DinosaursServerTest {
 	@GameTest
 	public void guideBookRecipe(GameTestHelper helper) {
 		TagKey<Item> trophies = TagKey.create(Registries.ITEM, Dinosaurs.id("guide_book_trophies"));
-		Item[] expected = {ModItems.PARASAUROLOPHUS_CREST, ModItems.BRACHIOSAURUS_HIDE, ModItems.RAPTOR_CLAW, ModItems.T_REX_TOOTH, ModItems.MEGALODON_TOOTH};
+		Item[] expected = {ModItems.PARASAUROLOPHUS_CREST, ModItems.BRACHIOSAURUS_HIDE, ModItems.RAPTOR_CLAW, ModItems.T_REX_TOOTH, ModItems.MEGALODON_TOOTH,
+				ModItems.TRICERATOPS_HORN};
 		int tagged = 0;
 		for (Item item : BuiltInRegistries.ITEM) {
 			if (new ItemStack(item).is(trophies)) {
@@ -1206,6 +1207,119 @@ public class DinosaursServerTest {
 		}
 		Dinosaurs.LOGGER.info("[test] plains T-Rex spawn weight {} (config {})", weight, config.effectiveSpawnWeight(ModEntities.T_REX));
 		helper.assertTrue(weight == config.effectiveSpawnWeight(ModEntities.T_REX), "plains T-Rex weight " + weight);
+		helper.succeed();
+	}
+
+	// ---- 1.7.3: saddle recipe with a vanilla saddle, Triceratops Horn, Dragon Skull Helmet
+
+	/** Hide, Crest, Hide / String, Saddle, String / -, Iron, - makes only the Dinosaur Saddle; without the vanilla saddle nothing. */
+	@GameTest
+	public void dinosaurSaddleRecipe173(GameTestHelper helper) {
+		ItemStack h = new ItemStack(ModItems.BRACHIOSAURUS_HIDE), c = new ItemStack(ModItems.PARASAUROLOPHUS_CREST), s = new ItemStack(Items.STRING),
+				m = new ItemStack(Items.SADDLE), i = new ItemStack(Items.IRON_INGOT), e = ItemStack.EMPTY, l = new ItemStack(Items.LEATHER);
+		List<String> matches = craftingMatches(helper, CraftingInput.of(3, 3, List.of(h, c, h, s, m, s, e, i, e)));
+		helper.assertTrue(matches.equals(List.of("dinosaurs:dinosaur_saddle")), "saddle grid matches " + matches);
+		helper.assertTrue(craftingMatches(helper, CraftingInput.of(3, 3, List.of(h, c, h, s, e, s, e, i, e))).isEmpty(), "no vanilla saddle -> nothing");
+		helper.assertTrue(craftingMatches(helper, CraftingInput.of(3, 3, List.of(h, l, h, s, c, s, e, i, e))).isEmpty(), "old 1.7.2 grid must not craft any more");
+		helper.succeed();
+	}
+
+	/** Triceratops loot, 4000 rolls: the horn needs a player kill, about 20%, about 35% with Looting III; bones still drop. */
+	@GameTest(maxTicks = 100)
+	public void triceratopsHornLoot(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		var table = level.getServer().reloadableRegistries().getLootTable(
+				ResourceKey.create(Registries.LOOT_TABLE, Dinosaurs.id("entities/triceratops")));
+		Mob trike = helper.spawn(ModEntities.TRICERATOPS, new BlockPos(4, 1, 4));
+		Player player = survivalPlayer(helper);
+		int rolls = 4000;
+		int noPlayer = horns(table, level, trike, null, rolls);
+		int plain = horns(table, level, trike, player, rolls);
+		ItemStack sword = new ItemStack(Items.DIAMOND_SWORD);
+		sword.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING), 3);
+		player.setItemInHand(InteractionHand.MAIN_HAND, sword);
+		int looting = horns(table, level, trike, player, rolls);
+		Dinosaurs.LOGGER.info("[test] Triceratops horn drops in {} rolls: no player {}, player {}, Looting III {}", rolls, noPlayer, plain, looting);
+		helper.assertTrue(noPlayer == 0, "horn must need a player kill, dropped " + noPlayer);
+		helper.assertTrue(plain >= 680 && plain <= 920, "about 20% expected (800), got " + plain);
+		helper.assertTrue(looting >= 1250 && looting <= 1550, "about 35% with Looting III expected (1400), got " + looting);
+		trike.discard();
+		helper.succeed();
+	}
+
+	private static int horns(net.minecraft.world.level.storage.loot.LootTable table, ServerLevel level, Mob mob, Player player, int rolls) {
+		var source = player != null ? level.damageSources().playerAttack(player) : level.damageSources().generic();
+		var builder = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+				.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, mob)
+				.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, mob.position())
+				.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE, source)
+				.withOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ATTACKING_ENTITY, player);
+		if (player != null) {
+			builder.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.LAST_DAMAGE_PLAYER, player);
+		}
+		var params = builder.create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ENTITY);
+		int horns = 0;
+		int bones = 0;
+		for (int i = 0; i < rolls; i++) {
+			for (ItemStack stack : table.getRandomItems(params)) {
+				if (stack.is(ModItems.TRICERATOPS_HORN)) horns += stack.getCount();
+				if (stack.is(ModItems.DINOSAUR_BONES)) bones++;
+			}
+		}
+		if (bones != rolls) {
+			throw new AssertionError("every roll should still drop Dinosaur Bones, got " + bones + "/" + rolls);
+		}
+		return horns;
+	}
+
+	/**
+	 * Dinosaur Upgrade + T-Rex Skull Helmet + Dragon Head = Dragon Skull Helmet, keeping enchantments, name and damage;
+	 * stronger than the skull helmet in every stat, fire resistant, helmet enchantments, repaired by netherite or a horn.
+	 */
+	@GameTest(maxTicks = 40)
+	public void dragonSkullHelmet(GameTestHelper helper) {
+		var level = helper.getLevel();
+		ItemStack template = new ItemStack(ModItems.DINOSAUR_UPGRADE_SMITHING_TEMPLATE);
+		ItemStack skull = new ItemStack(ModItems.T_REX_SKULL_HELMET);
+		skull.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.RESPIRATION), 3);
+		skull.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Rex"));
+		skull.setDamageValue(100);
+		var input = new net.minecraft.world.item.crafting.SmithingRecipeInput(template, skull, new ItemStack(Items.DRAGON_HEAD));
+		List<String> matches = smithingMatches(helper, input);
+		helper.assertTrue(matches.equals(List.of("dinosaurs:dragon_skull_helmet_smithing")), "smithing matches " + matches);
+		@SuppressWarnings("unchecked")
+		Recipe<net.minecraft.world.item.crafting.SmithingRecipeInput> recipe = (Recipe<net.minecraft.world.item.crafting.SmithingRecipeInput>) level.getServer()
+				.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Dinosaurs.id("dragon_skull_helmet_smithing"))).orElseThrow().value();
+		ItemStack out = recipe.assemble(input);
+		helper.assertTrue(out.is(ModItems.DRAGON_SKULL_HELMET), "result should be the Dragon Skull Helmet, got " + out);
+		helper.assertTrue(EnchantmentHelper.getItemEnchantmentLevel(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+				.getOrThrow(Enchantments.RESPIRATION), out) == 3, "Respiration III should carry over");
+		helper.assertTrue("Rex".equals(out.getHoverName().getString()), "name should carry over, got " + out.getHoverName().getString());
+		helper.assertTrue(out.getDamageValue() == 100, "damage should carry over, got " + out.getDamageValue());
+		helper.assertTrue(smithingMatches(helper, new net.minecraft.world.item.crafting.SmithingRecipeInput(template, new ItemStack(Items.NETHERITE_HELMET),
+				new ItemStack(Items.DRAGON_HEAD))).isEmpty(), "netherite helmet + dragon head -> nothing");
+		helper.assertTrue(smithingMatches(helper, new net.minecraft.world.item.crafting.SmithingRecipeInput(template, new ItemStack(ModItems.T_REX_SKULL_HELMET),
+				new ItemStack(Items.WITHER_SKELETON_SKULL))).isEmpty(), "wither skull -> nothing");
+		helper.assertTrue(smithingMatches(helper, new net.minecraft.world.item.crafting.SmithingRecipeInput(new ItemStack(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+				new ItemStack(ModItems.T_REX_SKULL_HELMET), new ItemStack(Items.DRAGON_HEAD))).isEmpty(), "netherite template -> nothing");
+		ItemStack dragon = new ItemStack(ModItems.DRAGON_SKULL_HELMET);
+		ItemStack rex = new ItemStack(ModItems.T_REX_SKULL_HELMET);
+		double[] d = headStats(dragon), t = headStats(rex);
+		Dinosaurs.LOGGER.info("[test] dragon helmet armor/toughness/knockback {}/{}/{} durability {} enchantability {} (skull {}/{}/{} {})", d[0], d[1], d[2],
+				dragon.getMaxDamage(), dragon.get(DataComponents.ENCHANTABLE).value(), t[0], t[1], t[2], rex.getMaxDamage());
+		for (int i = 0; i < 3; i++) {
+			helper.assertTrue(d[i] > t[i], "stat " + i + " should beat the skull helmet: " + d[i] + " vs " + t[i]);
+		}
+		helper.assertTrue(dragon.getMaxDamage() > rex.getMaxDamage(), "durability should beat the skull helmet");
+		helper.assertTrue(dragon.has(DataComponents.DAMAGE_RESISTANT), "fire resistant");
+		helper.assertTrue(dragon.is(net.minecraft.tags.ItemTags.HEAD_ARMOR_ENCHANTABLE), "helmet enchantments");
+		helper.assertFalse(dragon.is(net.minecraft.tags.ItemTags.TRIMMABLE_ARMOR), "not trimmable (3D model, like the skull helmet)");
+		var repairable = dragon.get(DataComponents.REPAIRABLE);
+		helper.assertTrue(repairable != null && repairable.isValidRepairItem(new ItemStack(Items.NETHERITE_INGOT))
+				&& repairable.isValidRepairItem(new ItemStack(ModItems.TRICERATOPS_HORN)), "repair with netherite ingot or Triceratops Horn");
+		var equippable = dragon.get(DataComponents.EQUIPPABLE);
+		helper.assertTrue(equippable != null && equippable.slot() == net.minecraft.world.entity.EquipmentSlot.HEAD && equippable.assetId().isEmpty(), "head slot, 3D model");
+		helper.assertTrue(level.getServer().getAdvancements().get(Dinosaurs.id("recipes/equipment/dragon_skull_helmet_smithing")) != null, "recipe advancement");
 		helper.succeed();
 	}
 }
