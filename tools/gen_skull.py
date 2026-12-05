@@ -84,15 +84,18 @@ def skull_elements():
     e.append(box((-0.4, 1, 0.3), (16.4, 6, 16.5), J))
     e.append(box((3, 16.5, 3), (13, 17.5, 15), B))           # sagittal crest
     e.append(box((2, 5, 17), (14, 15, 18.5), B))             # occiput
-    e.append(box((-1.2, 6, 3), (-0.2, 9, 13), J))            # cheekbones (jugal)
-    e.append(box((16.2, 6, 3), (17.2, 9, 13), J))
+    # Cheekbones (jugal). Inner faces sit slightly inside the cranium so they don't
+    # share the cranium's side planes (x=-0.2 / 16.2), which caused z-fighting on the sides.
+    e.append(box((-1.2, 6, 3), (-0.15, 9, 13), J))
+    e.append(box((16.15, 6, 3), (17.2, 9, 13), J))
     # Brow horns above the eyes (lacrimal bosses).
     e.append(box((0.5, 15, -0.5), (5, 18, 4), B))
     e.append(box((11, 15, -0.5), (15.5, 18, 4), B))
-    # Eye sockets (keyhole shaped) and the big opening behind them: dark patches a hair outside the faces.
-    e.append(box((1, 11.5, 0.3), (4.2, 14.5, 0.4), D))
-    e.append(box((11.8, 11.5, 0.3), (15, 14.5, 0.4), D))
-    for x0, x1 in ((-0.3, -0.2), (16.2, 16.3)):
+    # Eye sockets (keyhole shaped) and the big opening behind them: dark patches a hair
+    # outside the faces, not sharing the cranium's plane (that overlap flickered on the sides).
+    e.append(box((1, 11.5, 0.28), (4.2, 14.5, 0.38), D))
+    e.append(box((11.8, 11.5, 0.28), (15, 14.5, 0.38), D))
+    for x0, x1 in ((-0.32, -0.22), (16.22, 16.32)):
         e.append(box((x0, 11.5, 1.2), (x1, 14.5, 4.2), D))
         e.append(box((x0, 10, 2), (x1, 11.5, 3.4), D))
         e.append(box((x0, 9.5, 7), (x1, 13.5, 11), D))
@@ -101,11 +104,11 @@ def skull_elements():
     e.append(box((5, 14, -9.5), (11, 15, 1), B))
     e.append(box((5.5, 15, -3.5), (10.5, 16, 1), B))
     e.append(box((4, 7, -13), (12, 13, -11), B))
-    # Antorbital openings on the snout sides and nostrils on the tip.
-    e.append(box((2.9, 9.5, -7.5), (3, 12.5, -2), D))
-    e.append(box((13, 9.5, -7.5), (13.1, 12.5, -2), D))
-    e.append(box((5, 11, -13.1), (6.5, 12.2, -13), D))
-    e.append(box((9.5, 11, -13.1), (11, 12.2, -13), D))
+    # Antorbital openings on the snout sides and nostrils on the tip, also a hair outside.
+    e.append(box((2.88, 9.5, -7.5), (2.98, 12.5, -2), D))
+    e.append(box((13.02, 9.5, -7.5), (13.12, 12.5, -2), D))
+    e.append(box((5, 11, -13.12), (6.5, 12.2, -13.02), D))
+    e.append(box((9.5, 11, -13.12), (11, 12.2, -13.02), D))
     # Open mouth: dark inside between the jaws.
     e.append(box((4, 4.5, -11.5), (12, 6.5, 1.5), D))
     # Lower jaw: front under the snout, side bars running back to the hinge.
@@ -119,9 +122,10 @@ def skull_elements():
         e.append(box((11.8, 6.5 - length, z), (12.8, 6.6, z + 1), T))
     for x in (5, 7.5, 10):
         e.append(box((x, 5, -12.6), (x + 1, 7.1, -11.6), T))
+    # Lower teeth sit a hair outside the mouth interior's side walls (x=4 / 12).
     for z in (-9.2, -6.7, -4.2, -1.7):
-        e.append(box((4, 4.5, z), (4.9, 5.7, z + 0.9), T))
-        e.append(box((11.1, 4.5, z), (12, 5.7, z + 0.9), T))
+        e.append(box((3.95, 4.5, z), (4.85, 5.7, z + 0.9), T))
+        e.append(box((11.15, 4.5, z), (12.05, 5.7, z + 0.9), T))
     return e
 
 def helmet_elements():
@@ -131,7 +135,8 @@ def helmet_elements():
     e.append(box((2.5, 17.5, 2.5), (13.5, 18.5, 15.5), N))
     e.append(box((0.3, 18, -0.7), (5.2, 18.8, 4.2), N))
     e.append(box((10.8, 18, -0.7), (15.7, 18.8, 4.2), N))
-    e.append(box((-0.4, 3, 9), (16.4, 5, 17.3), L))
+    # Leather strap slightly wider than the mandible sides (x=±0.4) so the outer walls don't z-fight.
+    e.append(box((-0.45, 3, 9), (16.45, 5, 17.3), L))
     e.append(box((1.7, 3, 18.5), (14.3, 5, 18.8), L))
     return e
 

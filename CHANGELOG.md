@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.4
+
+* **Fix: z-fighting on the sides of the T-Rex Skull, T-Rex Skull Helmet and Dragon Skull Helmet.** Overlay cubes
+  (cheekbones, dark eye and side openings, antorbital fenestrae, nostrils, the leather strap and lower teeth) sat exactly
+  on the same planes as the cranium, snout and jaw, which flickered on the sides — most visible when holding the helmet
+  in your hand. Those pieces are now offset by a hair (about 0.02–0.05 model units) so the shape is unchanged but the
+  faces no longer share a plane. The same model is used when the helmet is worn.
+* **The T-Rex Skull is five times more common.** A T. rex killed by a player now has a 20% chance to drop a skull
+  (was 4%), plus 10% per Looting level (was 2%), so 30% / 40% / 50% with Looting I / II / III (was 6% / 8% / 10%).
+  It still only drops from a player kill. The guide book lists the new rates.
+
+
 ## 1.7.2
 
 * **Armor trims now show on the Dinosaur Armor icons.** The Dinosaur Chestplate, Leggings and Boots already took a trim on

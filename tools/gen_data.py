@@ -43,9 +43,9 @@ DROPS = {
 }
 
 # Rare drops (killed by a player only): mob -> (item, chance without Looting, chance with Looting I, + per extra level).
-# T-Rex Skull: 4% normally; Looting I/II/III: 6/8/10%.
+# T-Rex Skull: 20% normally; Looting I/II/III: 30/40/50%.
 RARE_DROPS = {
-    "t_rex": ("t_rex_skull", 0.04, 0.06, 0.02),
+    "t_rex": ("t_rex_skull", 0.20, 0.30, 0.10),
 }
 
 # Items with a hand-made 3D model (written by gen_skull.py), not a flat item/generated one.
