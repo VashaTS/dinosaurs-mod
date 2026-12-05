@@ -188,6 +188,10 @@ public class ClientSmokeTest implements ClientModInitializer {
 			trims();
 			return;
 		}
+		if (Boolean.getBoolean("dinosaurs.helmetZf")) {
+			helmetZf();
+			return;
+		}
 		megalodonCulling();
 		if (Boolean.getBoolean("dinosaurs.megalodonOnly")) {
 			return;
@@ -483,6 +487,90 @@ public class ClientSmokeTest implements ClientModInitializer {
 		cmd("fill -24 188 -24 24 196 24 minecraft:air");
 		cmd("fill -24 197 -24 24 204 24 minecraft:air");
 		client(mc -> mc.options.hideGui = false);
+	}
+
+
+	/** 1.7.4: close-ups of both skull helmets (held, inventory, worn from the side) to check side z-fighting. */
+	private static void helmetZf() {
+		cmd("time set noon");
+		cmd("weather clear");
+		cmd("gamerule doMobSpawning false");
+		cmd("gamerule sendCommandFeedback false");
+		cmd("forceload add -16 -16 16 16");
+		cmd("fill -12 200 -12 12 200 12 minecraft:grass_block");
+		cmd("fill -12 201 -12 12 210 12 minecraft:air");
+		cmd("gamemode creative @a");
+		client(mc -> {
+			mc.getWindow().setWindowed(1280, 720);
+			mc.options.hideGui = true;
+		});
+		waitTicks(20);
+		for (String id : new String[]{"t_rex_skull_helmet", "dragon_skull_helmet"}) {
+			clearMobs();
+			cmd("summon minecraft:armor_stand 0.5 201 4.5 {ShowArms:1b,NoGravity:1b,Silent:1b,Rotation:[0f,0f],ArmorItems:[{},{},{},{id:\"dinosaurs:" + id + "\",count:1}]}");
+			cmd("tp @p -1.15 202.15 4.5 facing 0.5 202.55 4.5");
+			waitTicks(20);
+			shot(id + "-worn-stand-side");
+			cmd("tp @p -0.9 202.35 3.2 facing 0.5 202.5 4.5");
+			waitTicks(10);
+			shot(id + "-worn-stand-three-quarter");
+			clearMobs();
+
+			cmd("item replace entity @p armor.head with dinosaurs:" + id);
+			cmd("item replace entity @p weapon.mainhand with minecraft:air");
+			client(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+			cmd("tp @p 0.5 201 0.5 90 8");
+			waitTicks(15);
+			shot(id + "-worn-player-side");
+			cmd("item replace entity @p armor.head with minecraft:air");
+
+			client(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+			cmd("item replace entity @p weapon.mainhand with dinosaurs:" + id);
+			cmd("tp @p 0.5 201 0.5 0 8");
+			waitTicks(15);
+			shot(id + "-first-person-hand");
+			client(mc -> mc.options.hideGui = false);
+			waitTicks(5);
+			shot(id + "-first-person-hand-hud");
+			client(mc -> mc.options.hideGui = true);
+
+			cmd("item replace entity @p weapon.mainhand with minecraft:air");
+			cmd("summon minecraft:item_display 0.5 202.4 4.5 {item_display:\"head\",item:{id:\"dinosaurs:" + id + "\",count:1},transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[2.2f,2.2f,2.2f]}}");
+			cmd("tp @p -2.4 202.5 4.5 facing 0.5 202.5 4.5");
+			waitTicks(15);
+			shot(id + "-display-head-side");
+			cmd("kill @e[type=minecraft:item_display]");
+			cmd("summon minecraft:item_display 0.5 202.4 4.5 {item_display:\"firstperson_righthand\",item:{id:\"dinosaurs:" + id + "\",count:1},transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[4f,4f,4f]}}");
+			cmd("tp @p -1.8 202.5 4.5 facing 0.5 202.5 4.5");
+			waitTicks(15);
+			shot(id + "-display-hand-side");
+			cmd("kill @e[type=minecraft:item_display]");
+		}
+		client(mc -> {
+			mc.options.hideGui = false;
+			mc.options.setCameraType(CameraType.FIRST_PERSON);
+		});
+		cmd("gamemode survival @a");
+		cmd("item replace entity @p armor.head with dinosaurs:t_rex_skull_helmet");
+		cmd("item replace entity @p weapon.mainhand with dinosaurs:t_rex_skull_helmet");
+		cmd("item replace entity @p hotbar.1 with dinosaurs:dragon_skull_helmet");
+		waitTicks(5);
+		client(mc -> mc.setScreen(new InventoryScreen(mc.player)));
+		waitFor(mc -> mc.screen instanceof InventoryScreen, 20 * 30, "inventory (trex)");
+		waitTicks(10);
+		shot("inventory-trex-worn");
+		client(mc -> mc.setScreen(null));
+		cmd("item replace entity @p armor.head with dinosaurs:dragon_skull_helmet");
+		cmd("item replace entity @p weapon.mainhand with dinosaurs:dragon_skull_helmet");
+		waitTicks(5);
+		client(mc -> mc.setScreen(new InventoryScreen(mc.player)));
+		waitFor(mc -> mc.screen instanceof InventoryScreen, 20 * 30, "inventory (dragon)");
+		waitTicks(10);
+		shot("inventory-dragon-worn");
+		client(mc -> mc.setScreen(null));
+		waitTicks(5);
+		check(computeClient(mc -> mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(ModItems.DRAGON_SKULL_HELMET)),
+				"player wearing dragon skull helmet");
 	}
 
 	/** Removes mobs without loot or death messages. */

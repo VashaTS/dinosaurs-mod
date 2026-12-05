@@ -69,6 +69,10 @@ loom {
 				// -PtrimOnly=true: only the 1.7.2 armor trim check and screenshots
 				vmArg "-Ddinosaurs.trimOnly=true"
 			}
+			if (project.findProperty("helmetZfOnly")) {
+				// -PhelmetZfOnly=true: only the 1.7.4 skull-helmet z-fighting close-ups
+				vmArg "-Ddinosaurs.helmetZf=true"
+			}
 			runDir "build/clientsmoke"
 			source sourceSets.gametest
 		}

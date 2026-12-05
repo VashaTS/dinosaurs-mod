@@ -146,8 +146,8 @@ BOOK_LANG = {
         "Faster draw, faster arrows that hit harder. Infinity and Mending work together on it! Enchantments from the bow are kept.",
         "Szybciej naciąga, strzały lecą szybciej i mocniej biją. Nieskończoność i Naprawa działają razem! Zaklęcia z łuku zostają."),
     "book.dinosaurs.item.t_rex_skull": (
-        "Rare: 4% of T. rexes killed by a player drop one, up to 10% with Looting. Craft it with Leather and a Netherite Ingot into a helmet.",
-        "Rzadka: wypada z 4% tyranozaurów zabitych przez gracza, do 10% z Grabieżą. Ze skórą i sztabką netherytu zrobisz z niej hełm."),
+        "20% of T. rexes killed by a player drop one, up to 50% with Looting. Craft it with Leather and a Netherite Ingot into a helmet.",
+        "Wypada z 20% tyranozaurów zabitych przez gracza, do 50% z Grabieżą. Ze skórą i sztabką netherytu zrobisz z niej hełm."),
     "book.dinosaurs.item.t_rex_skull_helmet": (
         "Wear a T. rex skull on your head. Fire resistant like netherite. Repair it with a Netherite Ingot or a T-Rex Skull.",
         "Noś czaszkę tyranozaura na głowie. Odporny na ogień jak netheryt. Napraw go sztabką netherytu lub czaszką tyranozaura."),
