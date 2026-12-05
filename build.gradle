@@ -141,6 +141,13 @@ tasks.matching { it.name == "runClientGameTest" }.configureEach {
 	if (project.findProperty("tricShots")) {
 		systemProperty "dinosaurs.tricShots", project.property("tricShots")
 	}
+	// -PhelmetZfOnly=true: run only the 1.7.4 skull-helmet z-fighting close-ups. -PhelmetZfShots=dir (default /workspace/dino-174).
+	if (project.findProperty("helmetZfOnly")) {
+		systemProperty "dinosaurs.helmetZfOnly", "true"
+	}
+	if (project.findProperty("helmetZfShots")) {
+		systemProperty "dinosaurs.helmetZfShots", project.property("helmetZfShots")
+	}
 }
 
 if (project.findProperty("xaeroJar")) {
