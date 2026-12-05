@@ -13,6 +13,7 @@
 			"net.vsh33.dinosaurs.test.TriceratopsUpdateScreenshotTest",
 			"net.vsh33.dinosaurs.test.ClawScreenshotTest",
 			"net.vsh33.dinosaurs.test.ArmorScreenshotTest",
+			"net.vsh33.dinosaurs.test.HelmetZFightScreenshotTest",
 			"net.vsh33.dinosaurs.test.HelmetScreenshotTest",
 			"net.vsh33.dinosaurs.test.BowScreenshotTest",
 			"net.vsh33.dinosaurs.test.GuideBookScreenshotTest",

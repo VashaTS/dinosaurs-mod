@@ -74,7 +74,7 @@ public class BowScreenshotTest implements FabricClientGameTest {
 	@Override
 	@SuppressWarnings("unchecked")
 	public void runTest(ClientGameTestContext context) {
-		if (TrimScreenshotTest.ONLY || TriceratopsUpdateScreenshotTest.ONLY) {
+		if (TrimScreenshotTest.ONLY || TriceratopsUpdateScreenshotTest.ONLY || HelmetZFightScreenshotTest.ONLY) {
 			return; // -PtrimOnly run: only the trim screenshots
 		}
 		if (XaeroRadarScreenshotTest.ONLY || ClawScreenshotTest.ONLY || CollarScreenshotTest.ONLY || MegalodonScreenshotTest.ONLY) {

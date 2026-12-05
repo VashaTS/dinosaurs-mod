@@ -294,8 +294,8 @@ public class DinosaursServerTest {
 	}
 
 	/**
-	 * T. rex loot table, rolled 4000 times: the skull drops only when a player killed it, about 4% of the time,
-	 * about 10% with Looting III; the tooth still drops every time.
+	 * T. rex loot table, rolled 4000 times: the skull drops only when a player killed it, about 20% of the time,
+	 * about 50% with Looting III; the tooth still drops every time.
 	 */
 	@GameTest(maxTicks = 100)
 	public void tRexSkullLoot(GameTestHelper helper) {
@@ -314,8 +314,8 @@ public class DinosaursServerTest {
 		int looting = skulls(table, level, rex, player, rolls);
 		Dinosaurs.LOGGER.info("[test] T-Rex skull drops in {} rolls: no player {}, player {}, Looting III {}", rolls, noPlayer, plain, looting);
 		helper.assertTrue(noPlayer == 0, "skull must need a player kill, dropped " + noPlayer);
-		helper.assertTrue(plain >= 110 && plain <= 220, "about 4% expected (160), got " + plain);
-		helper.assertTrue(looting >= 320 && looting <= 480, "about 10% with Looting III expected (400), got " + looting);
+		helper.assertTrue(plain >= 700 && plain <= 900, "about 20% expected (800), got " + plain);
+		helper.assertTrue(looting >= 1800 && looting <= 2200, "about 50% with Looting III expected (2000), got " + looting);
 		rex.discard();
 		helper.succeed();
 	}
