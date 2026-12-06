@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "fabric:type": "dinosaurs:firework_rocket",
+      "flight_duration": 2
+    },
+    "S": {
+      "item": "dinosaurs:flying_saddle"
+    }
+  },
+  "pattern": [
+    " R ",
+    "RSR",
+    " R "
+  ],
+  "result": {
+    "item": "dinosaurs:flying_saddle_ii"
+  }
+}

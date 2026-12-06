@@ -6,7 +6,8 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"net.vsh33.dinosaurs.test.DinosaursServerTest"
+			"net.vsh33.dinosaurs.test.DinosaursServerTest",
+			"net.vsh33.dinosaurs.test.Update180ServerTest"
 		],
 		"client": [
 			"net.vsh33.dinosaurs.test.ClientSmokeTest"

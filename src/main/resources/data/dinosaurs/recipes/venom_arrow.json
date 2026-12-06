@@ -1,0 +1,21 @@
+{
+  "type": "dinosaurs:venom_arrow",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:arrow"
+    },
+    "V": {
+      "item": "dinosaurs:venom_sac"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AVA",
+    "AAA"
+  ],
+  "result": {
+    "item": "minecraft:tipped_arrow",
+    "count": 8
+  }
+}

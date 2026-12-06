@@ -526,6 +526,8 @@ public class DinosaursServerTest implements FabricGameTest {
 		expected.put(ModEntities.STEGOSAURUS, new int[]{1, 3});
 		expected.put(ModEntities.ANKYLOSAURUS, new int[]{1, 3});
 		expected.put(ModEntities.PARASAUROLOPHUS, new int[]{1, 2});
+		expected.put(ModEntities.PACHYCEPHALOSAURUS, new int[]{1, 3});
+		expected.put(ModEntities.THERIZINOSAURUS, new int[]{1, 3});
 		StringBuilder log = new StringBuilder();
 		int x = 1;
 		for (EntityType<? extends Mob> type : ModEntities.ALL) {
