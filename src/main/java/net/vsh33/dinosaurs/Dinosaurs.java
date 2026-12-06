@@ -21,6 +21,8 @@ public class Dinosaurs implements ModInitializer {
 		ModEntities.initialize();
 		ModItems.initialize();
 		net.vsh33.dinosaurs.recipe.KeepComponentsShapedRecipe.register();
+		net.vsh33.dinosaurs.recipe.RocketIngredient.register();
+		net.vsh33.dinosaurs.item.ClawScytheItem.register();
 		DinoConfig.load();
 		LOGGER.info("Dinosaurs loaded: {} species", ModEntities.ALL.size());
 	}

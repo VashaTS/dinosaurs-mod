@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:arrow"
+    },
+    "V": {
+      "item": "dinosaurs:venom_sac"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AVA",
+    "AAA"
+  ],
+  "result": {
+    "id": "minecraft:tipped_arrow",
+    "count": 8,
+    "components": {
+      "minecraft:potion_contents": {
+        "custom_color": 8372031,
+        "custom_effects": [
+          {
+            "id": "minecraft:poison",
+            "duration": 800
+          },
+          {
+            "id": "minecraft:blindness",
+            "duration": 480
+          }
+        ]
+      },
+      "minecraft:item_name": "{\"translate\": \"item.dinosaurs.venom_arrow\"}"
+    }
+  }
+}

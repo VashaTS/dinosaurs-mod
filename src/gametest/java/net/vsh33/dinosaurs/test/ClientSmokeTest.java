@@ -54,6 +54,7 @@ public class ClientSmokeTest implements ClientModInitializer {
 	private static final String[][] MOBS = {
 			{"t_rex", "11"}, {"velociraptor", "4"}, {"spinosaurus", "11"}, {"triceratops", "7"}, {"stegosaurus", "7"},
 			{"ankylosaurus", "6"}, {"brachiosaurus", "14"}, {"parasaurolophus", "7"}, {"megalodon", "12"}, {"pteranodon", "6"},
+			{"dilophosaurus", "5"}, {"pachycephalosaurus", "5"}, {"therizinosaurus", "8"}, {"quetzalcoatlus", "8"},
 	};
 
 	@Override
@@ -192,16 +193,20 @@ public class ClientSmokeTest implements ClientModInitializer {
 			helmetZf();
 			return;
 		}
-		megalodonCulling();
+		if (!Boolean.getBoolean("dinosaurs.update180Only")) {
+			megalodonCulling();
+		}
 		if (Boolean.getBoolean("dinosaurs.megalodonOnly")) {
 			return;
 		}
-		trims();
+		if (!Boolean.getBoolean("dinosaurs.update180Only")) {
+			trims();
+		}
 		check(computeServer(s -> s.getRecipeManager().byKey(Dinosaurs.id("guide_book")).isPresent()), "guide book recipe loaded");
 		long recipes = computeServer(s -> s.getRecipeManager().getRecipes().stream().filter(r -> r.id().getNamespace().equals("dinosaurs")).count());
-		check(recipes == 15, "dinosaurs recipes loaded: " + recipes);
+		check(recipes == 20, "dinosaurs recipes loaded: " + recipes);
 		long adv = computeServer(s -> s.getAdvancements().getAllAdvancements().stream().filter(a -> a.id().getNamespace().equals("dinosaurs")).count());
-		check(adv == 18, "dinosaurs advancements loaded: " + adv);
+		check(adv == 23, "dinosaurs advancements loaded: " + adv);
 		cmd("time set noon");
 		cmd("weather clear");
 		cmd("gamerule doMobSpawning false");
@@ -225,6 +230,13 @@ public class ClientSmokeTest implements ClientModInitializer {
 			shot("dino_" + id);
 		}
 		clearMobs();
+		update180();
+		client(mc -> {
+			mc.options.hideGui = true;
+			mc.options.setCameraType(CameraType.FIRST_PERSON);
+		});
+		cmd("clear @p");
+		cmd("gamemode spectator @a");
 
 		// Collared T-Rex next to its owner, saddled Triceratops.
 		cmd("gamemode creative @a");
@@ -399,7 +411,7 @@ public class ClientSmokeTest implements ClientModInitializer {
 			}
 			return sb.toString();
 		});
-		check(bad.isEmpty(), "Xaero icon definitions present for all 10 dinosaurs" + bad);
+		check(bad.isEmpty(), "Xaero icon definitions present for all " + MOBS.length + " dinosaurs" + bad);
 	}
 
 	private static void xaeroRadar() {
@@ -712,6 +724,150 @@ public class ClientSmokeTest implements ClientModInitializer {
 		waitTicks(5);
 		cmd("gamemode creative @a");
 		clearMobs();
+	}
+
+	// ---- 1.8.0: new dinosaurs, Claw Scythe sweep, Quetzalcoatlus flight with a tier III Flying Saddle
+
+	private static void update180() {
+		cmd("gamemode spectator @a");
+		client(mc -> mc.options.hideGui = true);
+		String noAi = ",PersistenceRequired:1b,NoAI:1b,Silent:1b}";
+		cmd("summon dinosaurs:dilophosaurus -6 201 0 {Rotation:[200f,0f]" + noAi);
+		cmd("summon dinosaurs:pachycephalosaurus -2 201 0 {Rotation:[190f,0f]" + noAi);
+		cmd("summon dinosaurs:therizinosaurus 2.5 201 1 {Rotation:[165f,0f]" + noAi);
+		cmd("summon dinosaurs:quetzalcoatlus 8.5 201 1 {Rotation:[150f,0f]" + noAi);
+		cmd("tp @p 1.5 204.5 -12 facing 1.5 202.3 0");
+		waitTicks(40);
+		shot("mobs-1.8.0-lineup");
+		clearMobs();
+
+		// Claw Scythe: first person, then one charged hit into a group of husks.
+		cmd("gamemode survival @a");
+		cmd("effect give @p minecraft:resistance infinite 4 true");
+		cmd("item replace entity @p weapon.mainhand with dinosaurs:claw_scythe");
+		cmd("tp @p 0.5 201 0.5 0 10");
+		client(mc -> mc.options.hideGui = false);
+		waitTicks(20);
+		shot("scythe-first-person");
+		client(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+		cmd("tp @p 0.5 201 0.5 150 10");
+		waitTicks(10);
+		shot("scythe-third-person");
+		client(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+		// Reach: a husk 4 blocks away (eyes to its front face) can be hit with the scythe, not with a sword (3 blocks).
+		cmd("summon minecraft:husk 0.5 201 4.3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+		cmd("tp @p 0.5 201 0.5 0 12");
+		waitTicks(10);
+		boolean scytheReach = computeClient(mc -> mc.crosshairPickEntity != null);
+		cmd("item replace entity @p weapon.mainhand with minecraft:diamond_sword");
+		waitTicks(5);
+		boolean swordReach = computeClient(mc -> mc.crosshairPickEntity != null);
+		cmd("item replace entity @p weapon.mainhand with dinosaurs:claw_scythe");
+		RESULTS.add("husk 4 blocks away targeted: claw scythe " + scytheReach + ", diamond sword " + swordReach);
+		check(scytheReach && !swordReach, "claw scythe reaches 4 blocks, the sword does not: " + scytheReach + "/" + swordReach);
+		clearMobs();
+		double[][] spots = {{0.5, 3.0}, {-0.9, 3.3}, {1.9, 3.3}, {0.5, 4.3}, {-2.0, 4.0}, {0.5, 8.5}};
+		for (double[] spot : spots) {
+			cmd("summon minecraft:husk " + spot[0] + " 201 " + spot[1] + " {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+		}
+		cmd("effect give @e[type=minecraft:husk] minecraft:fire_resistance infinite 0 true");
+		cmd("tp @p 0.5 201 0.5 0 12");
+		waitTicks(40);
+		client(mc -> {
+			check(mc.crosshairPickEntity != null, "aiming at the front husk");
+			mc.gameMode.attack(mc.player, mc.crosshairPickEntity);
+			mc.player.swing(InteractionHand.MAIN_HAND);
+		});
+		waitTicks(2);
+		shot("scythe-sweep-group");
+		String hurt = computeServer(s -> {
+			StringBuilder sb = new StringBuilder();
+			int count = 0;
+			for (net.minecraft.world.entity.monster.Husk z : s.overworld().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class,
+					new AABB(-20, 195, -20, 20, 240, 20))) {
+				sb.append(String.format(" (%.1f,%.1f)=%.1f", z.getX(), z.getZ(), z.getHealth()));
+				if (z.getHealth() < z.getMaxHealth()) {
+					count++;
+				}
+			}
+			return count + " hurt:" + sb;
+		});
+		Dinosaurs.LOGGER.info("[smoke] claw scythe sweep in game: {}", hurt);
+		RESULTS.add("claw scythe sweep: " + hurt);
+		check(!hurt.startsWith("0 ") && !hurt.startsWith("1 "), "the scythe hurts the group: " + hurt);
+		clearMobs();
+		cmd("clear @p");
+
+		// Quetzalcoatlus: tamed, Flying Saddle III, flown with W.
+		cmd("tp @p 0.5 201 -20.5 0 0");
+		cmd("summon dinosaurs:quetzalcoatlus 0.5 201 -18.5 {PersistenceRequired:1b,Rotation:[0f,0f]}");
+		waitTicks(5);
+		server(s -> {
+			ServerPlayer p = player(s);
+			net.vsh33.dinosaurs.entity.Quetzalcoatlus q = s.overworld().getEntitiesOfClass(net.vsh33.dinosaurs.entity.Quetzalcoatlus.class,
+					new AABB(-20, 195, -30, 20, 240, 20)).get(0);
+			q.tame(p);
+			q.setSaddleTier(3);
+			p.startRiding(q, true);
+		});
+		waitTicks(10);
+		check(computeClient(mc -> mc.player.getVehicle() instanceof net.vsh33.dinosaurs.entity.Quetzalcoatlus), "riding the Quetzalcoatlus");
+		client(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+		look(20.0F, 20.0F);
+		waitTicks(10);
+		shot("quetz-saddled-landed");
+		client(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+		look(0.0F, -35.0F);
+		client(mc -> mc.options.keyUp.setDown(true));
+		waitTicks(25);
+		look(0.0F, 0.0F);
+		waitTicks(40);
+		double[] a = computeClient(mc -> new double[]{mc.player.getVehicle().getX(), mc.player.getVehicle().getY(), mc.player.getVehicle().getZ(), TICKS.get()});
+		waitTicks(20);
+		double[] b = computeClient(mc -> new double[]{mc.player.getVehicle().getX(), mc.player.getVehicle().getY(), mc.player.getVehicle().getZ(), TICKS.get()});
+		double speed = Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1]) + (b[2] - a[2]) * (b[2] - a[2])) / (b[3] - a[3]);
+		String speedLine = String.format("quetzalcoatlus tier III in game: %.3f b/t (%.1f b/s), altitude %.1f", speed, speed * 20, b[1]);
+		Dinosaurs.LOGGER.info("[smoke] {}", speedLine);
+		RESULTS.add(speedLine);
+		check(Math.abs(speed - net.vsh33.dinosaurs.entity.Quetzalcoatlus.flightSpeed(3)) < 0.05, "tier III speed " + speed);
+		client(mc -> {
+			mc.options.hideGui = true;
+			mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+		});
+		look(15.0F, 20.0F);
+		waitTicks(4);
+		shot("quetz-riding-flight-third-person");
+		client(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+		look(165.0F, 12.0F);
+		waitTicks(4);
+		shot("quetz-riding-flight-front");
+		client(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+		look(0.0F, 10.0F);
+		waitTicks(4);
+		shot("quetz-riding-flight-first-person");
+		client(mc -> mc.options.keyUp.setDown(false));
+		look(0.0F, 25.0F);
+		waitTicks(30);
+		double y1 = computeClient(mc -> mc.player.getVehicle().getY());
+		waitTicks(20);
+		double y2 = computeClient(mc -> mc.player.getVehicle().getY());
+		RESULTS.add(String.format("quetzalcoatlus hover: y %.2f -> %.2f", y1, y2));
+		check(Math.abs(y2 - y1) < 0.1, "hovers when idle: " + y1 + " -> " + y2);
+		server(s -> player(s).stopRiding());
+		cmd("tp @e[type=dinosaurs:quetzalcoatlus] 0 -300 0");
+		cmd("effect clear @p");
+		cmd("tp @p 0.5 201 0.5 0 0");
+		waitTicks(10);
+		clearMobs();
+	}
+
+	private static void look(float yaw, float pitch) {
+		client(mc -> {
+			mc.player.setYRot(yaw);
+			mc.player.setXRot(pitch);
+			mc.player.yRotO = yaw;
+			mc.player.xRotO = pitch;
+		});
 	}
 
 	private static void clearMobs() {

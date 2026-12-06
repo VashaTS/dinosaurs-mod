@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "dinosaurs:therizinosaurus_claw"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "CCD",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "id": "dinosaurs:claw_scythe"
+  }
+}

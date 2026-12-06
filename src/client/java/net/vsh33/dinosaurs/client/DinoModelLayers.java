@@ -158,4 +158,65 @@ public final class DinoModelLayers {
 		PartDefinition p_left_leg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 28).addBox(-0.5F, 0F, -0.5F, 1F, 4F, 1F), PartPose.offset(1F, 20F, 2F));
 		return LayerDefinition.create(mesh, 64, 64);
 	}
+
+	public static LayerDefinition createDilophosaurus() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition p_body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-3F, -3.5F, -6F, 6F, 7F, 12F), PartPose.offset(0F, 11F, 0F));
+		PartDefinition p_right_leg = root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(22, 19).addBox(-1.5F, -1F, -2F, 3F, 6F, 4F).texOffs(20, 31).addBox(-1F, 5F, -1F, 2F, 5F, 2F).texOffs(48, 40).addBox(-1.5F, 10F, -3F, 3F, 1F, 4F), PartPose.offset(-2.5F, 13F, 2F));
+		PartDefinition p_left_leg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(36, 19).addBox(-1.5F, -1F, -2F, 3F, 6F, 4F).texOffs(28, 31).addBox(-1F, 5F, -1F, 2F, 5F, 2F).texOffs(0, 47).addBox(-1.5F, 10F, -3F, 3F, 1F, 4F), PartPose.offset(2.5F, 13F, 2F));
+		PartDefinition p_right_arm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(20, 40).addBox(-0.5F, 0F, -1F, 1F, 4F, 2F).texOffs(14, 47).addBox(-0.5F, 3F, -2F, 1F, 1F, 1F), PartPose.offset(-3F, 12.5F, -4.5F));
+		PartDefinition p_left_arm = root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(26, 40).addBox(-0.5F, 0F, -1F, 1F, 4F, 2F).texOffs(18, 47).addBox(-0.5F, 3F, -2F, 1F, 1F, 1F), PartPose.offset(3F, 12.5F, -4.5F));
+		PartDefinition p_tail = root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(36, 0).addBox(-2F, -2F, 0F, 4F, 4F, 9F), PartPose.offset(0F, 9F, 6F));
+		PartDefinition p_tail2 = p_tail.addOrReplaceChild("tail2", CubeListBuilder.create().texOffs(0, 19).addBox(-1F, -1F, 0F, 2F, 3F, 9F), PartPose.offset(0F, 0F, 9F));
+		PartDefinition p_neck = root.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(50, 19).addBox(-1.5F, -6F, -2F, 3F, 7F, 3F), PartPose.offset(0F, 9F, -5F));
+		PartDefinition p_head = p_neck.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 31).addBox(-2F, -3F, -6F, 4F, 3F, 6F).texOffs(36, 31).addBox(-1.5F, -5F, -5F, 1F, 2F, 5F).texOffs(48, 31).addBox(0.5F, -5F, -5F, 1F, 2F, 5F), PartPose.offset(0F, -6F, -1F));
+		PartDefinition p_jaw = p_head.addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(32, 40).addBox(-1.5F, 0F, -6F, 3F, 1F, 5F), PartPose.offset(0F, 0F, 0F));
+		PartDefinition p_frill = p_neck.addOrReplaceChild("frill", CubeListBuilder.create().texOffs(0, 40).addBox(-4.5F, -3F, 0F, 9F, 6F, 1F), PartPose.offset(0F, -4.5F, 0F));
+		return LayerDefinition.create(mesh, 64, 64);
+	}
+
+	public static LayerDefinition createPachycephalosaurus() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition p_body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-3.5F, -4F, -6F, 7F, 8F, 12F), PartPose.offset(0F, 12F, 0F));
+		PartDefinition p_right_leg = root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 34).addBox(-1.5F, -1F, -2F, 3F, 6F, 4F).texOffs(24, 44).addBox(-1F, 5F, -1F, 2F, 4F, 2F).texOffs(40, 44).addBox(-1.5F, 9F, -3F, 3F, 1F, 4F), PartPose.offset(-3F, 14F, 2F));
+		PartDefinition p_left_leg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(14, 34).addBox(-1.5F, -1F, -2F, 3F, 6F, 4F).texOffs(32, 44).addBox(-1F, 5F, -1F, 2F, 4F, 2F).texOffs(0, 53).addBox(-1.5F, 9F, -3F, 3F, 1F, 4F), PartPose.offset(3F, 14F, 2F));
+		PartDefinition p_right_arm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(14, 53).addBox(-0.5F, 0F, -1F, 1F, 3F, 1F), PartPose.offset(-3.5F, 13F, -5F));
+		PartDefinition p_left_arm = root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(18, 53).addBox(-0.5F, 0F, -1F, 1F, 3F, 1F), PartPose.offset(3.5F, 13F, -5F));
+		PartDefinition p_tail = root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(0, 20).addBox(-2.5F, -2F, 0F, 5F, 5F, 9F), PartPose.offset(0F, 9F, 6F));
+		PartDefinition p_tail2 = p_tail.addOrReplaceChild("tail2", CubeListBuilder.create().texOffs(28, 20).addBox(-1.5F, -1.5F, 0F, 3F, 3F, 9F), PartPose.offset(0F, 0.5F, 9F));
+		PartDefinition p_neck = root.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(28, 34).addBox(-2F, -5F, -3F, 4F, 6F, 4F), PartPose.offset(0F, 10F, -5F));
+		PartDefinition p_head = p_neck.addOrReplaceChild("head", CubeListBuilder.create().texOffs(44, 34).addBox(-2.5F, -3F, -5F, 5F, 4F, 5F).texOffs(22, 53).addBox(-1.5F, -1F, -7F, 3F, 2F, 2F).texOffs(0, 44).addBox(-3F, -6F, -5.5F, 6F, 3F, 6F).texOffs(32, 53).addBox(-3.5F, -4F, -1F, 1F, 1F, 1F).texOffs(36, 53).addBox(2.5F, -4F, -1F, 1F, 1F, 1F).texOffs(40, 53).addBox(-3.5F, -4F, -3F, 1F, 1F, 1F).texOffs(44, 53).addBox(2.5F, -4F, -3F, 1F, 1F, 1F), PartPose.offset(0F, -5F, -1F));
+		return LayerDefinition.create(mesh, 64, 64);
+	}
+
+	public static LayerDefinition createTherizinosaurus() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition p_body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4F, -6F, -5F, 8F, 12F, 10F), PartPose.offset(0F, 8F, 0F));
+		PartDefinition p_right_leg = root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(26, 22).addBox(-2F, -1F, -2F, 4F, 6F, 5F).texOffs(44, 34).addBox(-1.5F, 5F, -1F, 3F, 4F, 3F).texOffs(0, 44).addBox(-2F, 9F, -3F, 4F, 2F, 5F), PartPose.offset(-3F, 13F, 1F));
+		PartDefinition p_left_leg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(44, 22).addBox(-2F, -1F, -2F, 4F, 6F, 5F).texOffs(18, 44).addBox(-1.5F, 5F, -1F, 3F, 4F, 3F).texOffs(30, 44).addBox(-2F, 9F, -3F, 4F, 2F, 5F), PartPose.offset(3F, 13F, 1F));
+		PartDefinition p_right_arm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(20, 34).addBox(-1F, 0F, -1F, 2F, 7F, 2F).texOffs(22, 51).addBox(-1F, 7F, -1F, 2F, 1F, 2F).texOffs(36, 34).addBox(-1.5F, 8F, -2F, 1F, 7F, 1F).texOffs(48, 44).addBox(0F, 8F, -2F, 1F, 6F, 1F), PartPose.offset(-4.5F, 4F, -4F));
+		PartDefinition p_left_arm = root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(28, 34).addBox(-1F, 0F, -1F, 2F, 7F, 2F).texOffs(30, 51).addBox(-1F, 7F, -1F, 2F, 1F, 2F).texOffs(40, 34).addBox(0.5F, 8F, -2F, 1F, 7F, 1F).texOffs(52, 44).addBox(-1F, 8F, -2F, 1F, 6F, 1F), PartPose.offset(4.5F, 4F, -4F));
+		PartDefinition p_tail = root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(0, 22).addBox(-2.5F, -2F, 0F, 5F, 4F, 8F), PartPose.offset(0F, 9F, 5F));
+		PartDefinition p_tail2 = p_tail.addOrReplaceChild("tail2", CubeListBuilder.create().texOffs(0, 34).addBox(-1.5F, -1F, 0F, 3F, 3F, 7F), PartPose.offset(0F, 0F, 8F));
+		PartDefinition p_neck = root.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -10F, -2F, 3F, 11F, 3F), PartPose.offsetAndRotation(0F, 3F, -4F, 0.2F, 0F, 0F));
+		PartDefinition p_head = p_neck.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 51).addBox(-1.5F, -2F, -4F, 3F, 3F, 4F).texOffs(14, 51).addBox(-1F, -1F, -6F, 2F, 2F, 2F), PartPose.offsetAndRotation(0F, -10F, -0.5F, -0.2F, 0F, 0F));
+		return LayerDefinition.create(mesh, 64, 64);
+	}
+
+	public static LayerDefinition createQuetzalcoatlus() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition p_body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-3F, -3F, -5F, 6F, 5F, 10F), PartPose.offset(0F, 16F, 0F));
+		PartDefinition p_neck = root.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(56, 0).addBox(-1F, -8F, -2F, 2F, 9F, 2F), PartPose.offsetAndRotation(0F, 14F, -5F, 0.5F, 0F, 0F));
+		PartDefinition p_head = p_neck.addOrReplaceChild("head", CubeListBuilder.create().texOffs(66, 25).addBox(-1.5F, -2F, -3F, 3F, 3F, 4F).texOffs(32, 0).addBox(-1F, -1F, -13F, 2F, 2F, 10F).texOffs(64, 0).addBox(-0.5F, -6F, -2F, 1F, 4F, 6F), PartPose.offsetAndRotation(0F, -8F, 0F, -0.5F, 0F, 0F));
+		PartDefinition p_right_wing = root.addOrReplaceChild("right_wing", CubeListBuilder.create().texOffs(0, 15).addBox(-24F, 0F, -2F, 24F, 1F, 9F).texOffs(0, 35).addBox(-24F, -1F, -2F, 24F, 1F, 1F), PartPose.offset(-3F, 14.5F, -3F));
+		PartDefinition p_left_wing = root.addOrReplaceChild("left_wing", CubeListBuilder.create().texOffs(0, 25).addBox(0F, 0F, -2F, 24F, 1F, 9F).texOffs(50, 35).addBox(0F, -1F, -2F, 24F, 1F, 1F), PartPose.offset(3F, 14.5F, -3F));
+		PartDefinition p_right_leg = root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(80, 25).addBox(-0.5F, 0F, -0.5F, 1F, 6F, 1F), PartPose.offset(-1.5F, 18F, 3F));
+		PartDefinition p_left_leg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(84, 25).addBox(-0.5F, 0F, -0.5F, 1F, 6F, 1F), PartPose.offset(1.5F, 18F, 3F));
+		PartDefinition p_tail = root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(88, 25).addBox(-1F, -1F, 0F, 2F, 2F, 3F), PartPose.offset(0F, 15F, 5F));
+		return LayerDefinition.create(mesh, 128, 128);
+	}
 }

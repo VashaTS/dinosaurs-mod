@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "dinosaurs:dinosaur_claw"
+    "dinosaurs:dinosaur_claw",
+    "dinosaurs:claw_scythe"
   ]
 }

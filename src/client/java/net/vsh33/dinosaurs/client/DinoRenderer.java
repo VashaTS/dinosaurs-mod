@@ -45,8 +45,8 @@ public class DinoRenderer extends MobRenderer<Mob, DinoModel> {
 	public static final float CULLING_MARGIN_PER_SCALE = 1.75F;
 
 	/** Adds the saddle overlay layer (drawn only while the entity is saddled). */
-	public DinoRenderer withSaddle(ResourceLocation saddleTexture) {
-		this.addLayer(new DinoSaddleLayer(this, saddleTexture));
+	public DinoRenderer withSaddle(ResourceLocation... saddleTextures) {
+		this.addLayer(new DinoSaddleLayer(this, saddleTextures));
 		return this;
 	}
 

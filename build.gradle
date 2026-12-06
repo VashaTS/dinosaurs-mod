@@ -69,6 +69,10 @@ loom {
 				// -PtrimOnly=true: only the 1.7.2 armor trim check and screenshots
 				vmArg "-Ddinosaurs.trimOnly=true"
 			}
+			if (project.findProperty("update180Only")) {
+				// -Pupdate180Only=true: skip the Megalodon culling and trim checks (1.8.0 mobs, Claw Scythe, Quetzalcoatlus flight)
+				vmArg "-Ddinosaurs.update180Only=true"
+			}
 			if (project.findProperty("helmetZfOnly")) {
 				// -PhelmetZfOnly=true: only the 1.7.4 skull-helmet z-fighting close-ups
 				vmArg "-Ddinosaurs.helmetZf=true"
