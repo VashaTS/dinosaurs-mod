@@ -53,7 +53,7 @@ public class TrimScreenshotTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (!ONLY && (TriceratopsUpdateScreenshotTest.ONLY || XaeroRadarScreenshotTest.ONLY || ClawScreenshotTest.ONLY || CollarScreenshotTest.ONLY || MegalodonScreenshotTest.ONLY || HelmetZFightScreenshotTest.ONLY)) {
+		if (!ONLY && (TriceratopsUpdateScreenshotTest.ONLY || XaeroRadarScreenshotTest.ONLY || ClawScreenshotTest.ONLY || CollarScreenshotTest.ONLY || MegalodonScreenshotTest.ONLY || HelmetZFightScreenshotTest.ONLY || Update180ScreenshotTest.ONLY)) {
 			return;
 		}
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {

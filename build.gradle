@@ -141,6 +141,13 @@ tasks.matching { it.name == "runClientGameTest" }.configureEach {
 	if (project.findProperty("tricShots")) {
 		systemProperty "dinosaurs.tricShots", project.property("tricShots")
 	}
+	// -Pupdate180Only=true: run only the 1.8.0 new dinosaurs / Claw Scythe / Quetzalcoatlus flight test. -Pupdate180Shots=dir (default /workspace/dino-180).
+	if (project.findProperty("update180Only")) {
+		systemProperty "dinosaurs.update180Only", "true"
+	}
+	if (project.findProperty("update180Shots")) {
+		systemProperty "dinosaurs.update180Shots", project.property("update180Shots")
+	}
 	// -PhelmetZfOnly=true: run only the 1.7.4 skull-helmet z-fighting close-ups. -PhelmetZfShots=dir (default /workspace/dino-174).
 	if (project.findProperty("helmetZfOnly")) {
 		systemProperty "dinosaurs.helmetZfOnly", "true"

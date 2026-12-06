@@ -3,6 +3,11 @@ package net.vsh33.dinosaurs.item;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -59,6 +64,50 @@ public final class ModItems {
 	/** Triceratops Horn (1.7.3): unique Triceratops drop (killed by a player: 20%, +5% per Looting level). Repairs the Dragon Skull Helmet. */
 	public static final Item TRICERATOPS_HORN = register("triceratops_horn", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 	public static final Item DINOSAUR_SADDLE = register("dinosaur_saddle", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+
+	// ---- 1.8.0 drops
+	/** Venom Sac: Dilophosaurus drop (killed by a player: 35%, +10% per Looting level). 8 arrows + 1 sac = 8 Venom Arrows. */
+	public static final Item VENOM_SAC = register("venom_sac", Item::new, new Item.Properties());
+	/** Venom Arrow tint (also in the recipe JSON). */
+	public static final int VENOM_ARROW_COLOR = 0x7FBF3F;
+	/** Name suffix: item.minecraft.tipped_arrow.effect.dinosaurs_venom = "Venom Arrow". */
+	public static final String VENOM_ARROW_NAME = "dinosaurs_venom";
+
+	/**
+	 * Venom Arrows: tipped arrows with Poison I and Blindness. Arrow effects last 1/8 of the stored duration,
+	 * so 800 / 480 ticks give 5 s of Poison and 3 s of Blindness on hit (the same as the Dilophosaurus spit).
+	 */
+	public static ItemStack venomArrows(int count) {
+		ItemStack stack = new ItemStack(Items.TIPPED_ARROW, count);
+		stack.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.empty(), Optional.of(VENOM_ARROW_COLOR),
+				List.of(new MobEffectInstance(MobEffects.POISON, 800), new MobEffectInstance(MobEffects.BLINDNESS, 480)),
+				Optional.of(VENOM_ARROW_NAME)));
+		return stack;
+	}
+
+	/** Therizinosaurus Claw: unique drop (killed by a player: 25%, +10% per Looting level) -> Claw Scythe. */
+	public static final Item THERIZINOSAURUS_CLAW = register("therizinosaurus_claw", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+
+	/**
+	 * Flying Saddles (1.8.0) for a tamed Quetzalcoatlus; the tier sets its flight speed (see Quetzalcoatlus.TIER_SPEED).
+	 * I: Dinosaur Saddle + 4 Phantom Membranes + 4 Firework Rockets (flight duration 1 or more);
+	 * II: Flying Saddle I + 4 rockets of duration 2+; III: Flying Saddle II + 4 rockets of duration 3.
+	 */
+	public static final Item FLYING_SADDLE = register("flying_saddle", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+	public static final Item FLYING_SADDLE_II = register("flying_saddle_ii", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+	public static final Item FLYING_SADDLE_III = register("flying_saddle_iii", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+
+	/** Flying Saddle tier of the stack: 1-3, or 0 if it is not a Flying Saddle. */
+	public static int flyingSaddleTier(ItemStack stack) {
+		if (stack.is(FLYING_SADDLE)) return 1;
+		if (stack.is(FLYING_SADDLE_II)) return 2;
+		if (stack.is(FLYING_SADDLE_III)) return 3;
+		return 0;
+	}
+
+	public static ItemStack flyingSaddle(int tier) {
+		return new ItemStack(tier >= 3 ? FLYING_SADDLE_III : tier == 2 ? FLYING_SADDLE_II : FLYING_SADDLE);
+	}
 
 	/**
 	 * Dino Collar (1.7.0): used on a T. rex by a player carrying the Amulet of Dino Protection, it makes the T. rex theirs
@@ -155,6 +204,31 @@ public final class ModItems {
 					.build())
 			.fireResistant().rarity(Rarity.EPIC));
 
+	// Claw Scythe (1.8.0): 2 Therizinosaurus Claws + a Diamond + 2 Sticks. Longer reach than a sword and an innate sweep
+	// on every hit (see ClawScytheItem), balanced between the diamond and the netherite sword.
+	/** Repair ingredient of the Claw Scythe (#dinosaurs:repairs_claw_scythe: Therizinosaurus Claw). */
+	public static final TagKey<Item> REPAIRS_CLAW_SCYTHE = TagKey.create(Registries.ITEM, Dinosaurs.id("repairs_claw_scythe"));
+	/** Durability 1900 (diamond 1561, netherite 2031), mines like diamond, enchantability 15 like netherite. */
+	public static final ToolMaterial CLAW_SCYTHE_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1900, 8.0F, 3.0F, 15,
+			REPAIRS_CLAW_SCYTHE);
+	/** Attack damage (player base 1 + modifier 7): the netherite sword's 8; slower (1.2 attacks/s, swords 1.6). */
+	public static final double CLAW_SCYTHE_DAMAGE = 8.0;
+	public static final double CLAW_SCYTHE_SPEED = -2.8;
+	/** Reach bonus in the main hand: 3 -> 4.25 blocks. */
+	public static final double CLAW_SCYTHE_REACH = 1.25;
+	public static final Identifier CLAW_SCYTHE_REACH_ID = Dinosaurs.id("claw_scythe_reach");
+	public static final Item CLAW_SCYTHE = register("claw_scythe", ClawScytheItem::new, new Item.Properties()
+			.sword(CLAW_SCYTHE_MATERIAL, 3.0F, -2.8F)
+			.attributes(ItemAttributeModifiers.builder()
+					.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, CLAW_SCYTHE_DAMAGE - 1.0,
+							AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+					.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, CLAW_SCYTHE_SPEED,
+							AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+					.add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(CLAW_SCYTHE_REACH_ID, CLAW_SCYTHE_REACH,
+							AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+					.build())
+			.rarity(Rarity.RARE));
+
 	// Dinosaur Armor: netherite chestplate / leggings / boots upgraded on the smithing table with the Dinosaur Upgrade
 	// template and a trophy (Megalodon Tooth / Parasaurolophus Crest / Raptor Claw). The T-Rex Skull Helmet is the set's helmet.
 	/** Repair ingredient of the Dinosaur Armor (#dinosaurs:repairs_dinosaur_armor: Dinosaur Bones). */
@@ -184,6 +258,8 @@ public final class ModItems {
 
 	/** Creative tab icon only (Spinosaurus head); not listed in any tab. */
 	public static final Item TAB_ICON = registerHidden("tab_icon");
+	/** The flying Dilophosaurus venom blob (rendered as a thrown item); not listed in any tab. */
+	public static final Item VENOM_SPIT = registerHidden("venom_spit");
 
 	public static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Dinosaurs.id("dinosaurs"));
 

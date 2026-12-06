@@ -17,6 +17,8 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import java.util.function.Supplier;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.vsh33.dinosaurs.entity.Quetzalcoatlus;
 
 public class DinosaursClient implements ClientModInitializer {
 	private static final ModelLayerLocation T_REX_COLLAR = new ModelLayerLocation(Dinosaurs.id("t_rex"), "collar");
@@ -35,6 +37,14 @@ public class DinosaursClient implements ClientModInitializer {
 		register(ModEntities.PARASAUROLOPHUS, "parasaurolophus", DinoModelLayers::createParasaurolophus, 1.4F, 0.8F, 0.8F, false);
 		register(ModEntities.MEGALODON, "megalodon", DinoModelLayers::createMegalodon, 4.0F, 0.0F, 1.0F, true); // 1.7.0: 2x (was 2.0)
 		register(ModEntities.PTERANODON, "pteranodon", DinoModelLayers::createPteranodon, 1.4F, 0.5F, 1.0F, false);
+		// 1.8.0
+		register(ModEntities.DILOPHOSAURUS, "dilophosaurus", DinoModelLayers::createDilophosaurus, 1.2F, 0.6F, 0.9F, false);
+		register(ModEntities.PACHYCEPHALOSAURUS, "pachycephalosaurus", DinoModelLayers::createPachycephalosaurus, 1.3F, 0.7F, 0.9F, false);
+		register(ModEntities.THERIZINOSAURUS, "therizinosaurus", DinoModelLayers::createTherizinosaurus, 1.8F, 1.0F, 0.6F, false);
+		register(ModEntities.QUETZALCOATLUS, "quetzalcoatlus", DinoModelLayers::createQuetzalcoatlus, 2.0F, 1.0F, 1.0F, false);
+		EntityRendererRegistry.register(ModEntities.VENOM_SPIT, ThrownItemRenderer::new);
+		// Quetzalcoatlus: the Sprint key flies down (Jump flies up), like the happy ghast's controls plus a down key.
+		Quetzalcoatlus.descendKey = () -> Minecraft.getInstance().options.keySprint.isDown();
 
 		// The guide book item lives in the common source set; the screen is client-only.
 		GuideBookScreens.setOpener(() -> Minecraft.getInstance().gui.setScreen(new GuideBookScreen()));
@@ -62,6 +72,19 @@ public class DinosaursClient implements ClientModInitializer {
 				lines.add(Component.translatable("item.dinosaurs.dinosaur_bone_bow.desc").withStyle(ChatFormatting.GRAY));
 			} else if (stack.getItem() == ModItems.DINOSAUR_CLAW) {
 				lines.add(Component.translatable("item.dinosaurs.dinosaur_claw.desc").withStyle(ChatFormatting.GRAY));
+			} else if (stack.getItem() == ModItems.VENOM_SAC) {
+				lines.add(Component.translatable("item.dinosaurs.venom_sac.desc").withStyle(ChatFormatting.GRAY));
+			} else if (stack.getItem() == ModItems.THERIZINOSAURUS_CLAW) {
+				lines.add(Component.translatable("item.dinosaurs.therizinosaurus_claw.desc").withStyle(ChatFormatting.GRAY));
+			} else if (stack.getItem() == ModItems.CLAW_SCYTHE) {
+				lines.add(Component.translatable("item.dinosaurs.claw_scythe.desc").withStyle(ChatFormatting.GRAY));
+				lines.add(Component.translatable("item.dinosaurs.claw_scythe.desc2").withStyle(ChatFormatting.DARK_GRAY));
+			} else if (ModItems.flyingSaddleTier(stack) > 0) {
+				int tier = ModItems.flyingSaddleTier(stack);
+				double blocksPerSecond = Quetzalcoatlus.flightSpeed(tier) * 20.0;
+				lines.add(Component.translatable("item.dinosaurs.flying_saddle.tier", Component.translatable("item.dinosaurs.flying_saddle.tier." + tier),
+						String.format(java.util.Locale.ROOT, "%.0f", blocksPerSecond)).withStyle(ChatFormatting.AQUA));
+				lines.add(Component.translatable("item.dinosaurs.flying_saddle.desc").withStyle(ChatFormatting.GRAY));
 			} else if (stack.getItem() == ModItems.DINOSAUR_CHESTPLATE || stack.getItem() == ModItems.DINOSAUR_LEGGINGS
 					|| stack.getItem() == ModItems.DINOSAUR_BOOTS) {
 				lines.add(Component.translatable("item.dinosaurs.dinosaur_armor.desc").withStyle(ChatFormatting.GRAY));
@@ -78,6 +101,10 @@ public class DinosaursClient implements ClientModInitializer {
 					Dinosaurs.id("textures/entity/" + name + ".png"), scale, shadow);
 			if (type == ModEntities.TRICERATOPS) {
 				renderer.withSaddle(Dinosaurs.id("textures/entity/" + name + "_saddle.png"));
+			}
+			if (type == ModEntities.QUETZALCOATLUS) {
+				renderer.withSaddle(Dinosaurs.id("textures/entity/quetzalcoatlus_saddle_1.png"),
+						Dinosaurs.id("textures/entity/quetzalcoatlus_saddle_2.png"), Dinosaurs.id("textures/entity/quetzalcoatlus_saddle_3.png"));
 			}
 			if (type == ModEntities.T_REX) {
 				renderer.withCollar(new DinoModel(context.bakeLayer(T_REX_COLLAR), walk, swimmer),

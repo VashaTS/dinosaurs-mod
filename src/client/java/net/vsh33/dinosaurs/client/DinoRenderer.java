@@ -7,6 +7,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
 import net.vsh33.dinosaurs.entity.AttackAnimated;
+import net.vsh33.dinosaurs.entity.Dilophosaurus;
+import net.vsh33.dinosaurs.entity.Pachycephalosaurus;
+import net.vsh33.dinosaurs.entity.Quetzalcoatlus;
 import net.vsh33.dinosaurs.entity.HostileDino;
 import net.vsh33.dinosaurs.entity.Pteranodon;
 import net.vsh33.dinosaurs.entity.Triceratops;
@@ -35,7 +38,12 @@ public class DinoRenderer extends MobRenderer<Mob, DinoRenderState, DinoModel> {
 	public void extractRenderState(Mob entity, DinoRenderState state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
 		state.flying = entity instanceof Pteranodon p && p.isFlying();
-		state.saddled = entity instanceof Triceratops t && t.isSaddled();
+		state.saddled = entity instanceof Triceratops t && t.isSaddled()
+				|| entity instanceof Quetzalcoatlus q && q.getSaddleTier() > 0;
+		state.saddleTier = entity instanceof Quetzalcoatlus q ? q.getSaddleTier() : state.saddled ? 1 : 0;
+		state.frill = entity instanceof Dilophosaurus dilo && dilo.isFrillSpread() ? 1.0F : 0.0F;
+		state.charging = entity instanceof Pachycephalosaurus pachy && pachy.isCharging();
+		state.ridden = entity instanceof Quetzalcoatlus && entity.isVehicle();
 		state.collared = entity instanceof HostileDino dino && dino.isCollared();
 		state.sitting = entity instanceof HostileDino dino && dino.isOrderedToSit();
 		if (entity instanceof AttackAnimated animated) {
@@ -63,9 +71,9 @@ public class DinoRenderer extends MobRenderer<Mob, DinoRenderState, DinoModel> {
 
 	public static final float CULLING_MARGIN_PER_SCALE = 1.75F;
 
-	/** Adds the saddle overlay layer (drawn only while the entity is saddled). */
-	public DinoRenderer withSaddle(Identifier saddleTexture) {
-		this.addLayer(new DinoSaddleLayer(this, saddleTexture));
+	/** Adds the saddle overlay layer (drawn only while the entity is saddled): one texture per saddle tier. */
+	public DinoRenderer withSaddle(Identifier... saddleTextures) {
+		this.addLayer(new DinoSaddleLayer(this, saddleTextures));
 		return this;
 	}
 

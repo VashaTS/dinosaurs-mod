@@ -15,6 +15,8 @@ public class DinoModel extends EntityModel<DinoRenderState> {
 	private final @Nullable ModelPart rightLeg, leftLeg, rightArm, leftArm;
 	private final @Nullable ModelPart rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg;
 	private final @Nullable ModelPart rightWing, leftWing, rightFin, leftFin;
+	/** 1.8.0: Dilophosaurus neck frill. */
+	private final @Nullable ModelPart frill;
 	private final float walkScale;
 	private final boolean swimmer;
 
@@ -38,6 +40,7 @@ public class DinoModel extends EntityModel<DinoRenderState> {
 		this.leftWing = lookup.apply("left_wing");
 		this.rightFin = lookup.apply("right_fin");
 		this.leftFin = lookup.apply("left_fin");
+		this.frill = lookup.apply("frill");
 		this.walkScale = walkScale;
 		this.swimmer = swimmer;
 	}
@@ -96,8 +99,28 @@ public class DinoModel extends EntityModel<DinoRenderState> {
 			if (tail2 != null) tail2.xRot = tail2.getInitialPose().xRot() + 0.1F;
 		}
 
+		if (frill != null) {
+			// Folded flat against the neck; spread wide (and the jaw opens a little) while angry.
+			float spread = 0.15F + 0.85F * state.frill;
+			frill.xScale = spread;
+			frill.yScale = spread;
+			frill.zRot += state.frill * Mth.sin(age * 0.6F) * 0.04F;
+		}
+		if (state.charging && neck != null) {
+			// Pachycephalosaurus charge: neck and head lowered, dome pointing forward.
+			neck.xRot += 0.9F;
+			if (head != null) head.xRot += 0.5F;
+			if (tail != null) tail.xRot += 0.15F;
+		}
+
+		if (state.ridden && neck != null) {
+			// Ridden Quetzalcoatlus: neck stretched forward and level, head and crest below the rider's line of sight.
+			neck.xRot += 1.3F;
+			if (head != null) head.xRot -= 0.55F;
+		}
+
 		if (jaw != null) {
-			jaw.xRot += state.attackProgress * 0.7F + Math.max(0.0F, Mth.sin(age * 0.05F)) * 0.04F;
+			jaw.xRot += state.attackProgress * 0.7F + Math.max(0.0F, Mth.sin(age * 0.05F)) * 0.04F + state.frill * 0.2F;
 		}
 
 		if (rightFin != null) rightFin.zRot += Mth.sin(age * 0.2F) * 0.1F;

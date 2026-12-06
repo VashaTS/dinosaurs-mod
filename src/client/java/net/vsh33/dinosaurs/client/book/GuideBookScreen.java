@@ -278,13 +278,33 @@ public class GuideBookScreen extends Screen {
 		int ry = this.topPos + TOP;
 		ry += this.drawTitle(graphics, rx, ry, PAGE_W, Component.translatable("book.dinosaurs.settings.spawning"));
 		ry = this.drawWrapped(graphics, Component.translatable("book.dinosaurs.settings.legend"), rx, ry, PAGE_W, INK_SOFT) + 3;
+		int row = settingsRow(ry - this.topPos - TOP, this.contents.dinoEntries().size());
 		for (Entry entry : this.contents.dinoEntries()) {
 			boolean on = config.isSpawnEnabled(entry.entity());
 			Component name = on ? entry.title() : entry.title().copy().withStyle(ChatFormatting.STRIKETHROUGH);
-			graphics.text(this.font, this.fitOneLine(name, PAGE_W), rx, ry, on ? ON : OFF, false);
-			ry += 10;
+			int w = this.font.width(name);
+			if (w > PAGE_W && w <= SETTINGS_SQUEEZE_W) {
+				// Long names (Pachycephalosaurus) are squeezed horizontally instead of cut.
+				graphics.pose().pushMatrix();
+				graphics.pose().translate(rx, ry);
+				graphics.pose().scale((float) PAGE_W / w, 1.0F);
+				graphics.text(this.font, name, 0, 0, on ? ON : OFF, false);
+				graphics.pose().popMatrix();
+			} else {
+				graphics.text(this.font, this.fitOneLine(name, PAGE_W), rx, ry, on ? ON : OFF, false);
+			}
+			ry += row;
 		}
 	}
+
+	/** Settings species list: 10 px rows, squeezed (down to {@link #SETTINGS_ROW_MIN}) when 1.8.0's 14 species do not fit. */
+	public static int settingsRow(int used, int count) {
+		return Math.max(SETTINGS_ROW_MIN, Math.min(10, (PAGE_H - used) / Math.max(1, count)));
+	}
+
+	public static final int SETTINGS_ROW_MIN = 8;
+	/** Widest species name that is squeezed onto one settings row (wider ones are cut with "..."). */
+	public static final int SETTINGS_SQUEEZE_W = PAGE_W * 6 / 5;
 
 	private static Component status(boolean on) {
 		return Component.translatable(on ? "book.dinosaurs.status.on" : "book.dinosaurs.status.off");
@@ -582,7 +602,8 @@ public class GuideBookScreen extends Screen {
 		Component label = hover
 				? title.copy().withStyle(Style.EMPTY.withUnderlined(true).withColor(LINK_HOVER))
 				: title.copy().withStyle(Style.EMPTY.withColor(LINK));
-		List<FormattedCharSequence> lines = this.font.split(label, textW);
+		float squeeze = squeeze(this.font, label, textW);
+		List<FormattedCharSequence> lines = this.font.split(label, wrapWidth(textW, squeeze));
 		Component tooltip = null;
 		if (height < LIST_ROW_COMPACT && lines.size() > 2) {
 			// Tight rows hold two lines: shorten the second one with "..." and show the full name in the tooltip.
@@ -596,7 +617,7 @@ public class GuideBookScreen extends Screen {
 		int shown = Math.min(3, lines.size());
 		int textY = iconY + 8 - shown * 9 / 2 + 1;
 		for (int i = 0; i < shown; i++) {
-			graphics.text(this.font, lines.get(i), textX, textY + i * 9, hover ? LINK_HOVER : LINK, false);
+			this.squeezedText(graphics, lines.get(i), textX, textY + i * 9, hover ? LINK_HOVER : LINK, squeeze);
 		}
 		this.hotspots.add(new Hotspot(x, y, width, height - 1, () -> {
 			this.clickSound();
@@ -610,7 +631,7 @@ public class GuideBookScreen extends Screen {
 		if (row < LIST_ROW_COMPACT) {
 			return row; // tight rows: at most two lines
 		}
-		return font.split(title, PAGE_W - 18).size() > 2 ? row + 9 : row;
+		return font.split(title, wrapWidth(PAGE_W - 18, squeeze(font, title, PAGE_W - 18))).size() > 2 ? row + 9 : row;
 	}
 
 	/** Compact rows (just the 16 px icon) when the roomy ones would need more than the two pages. */
@@ -651,6 +672,34 @@ public class GuideBookScreen extends Screen {
 		return Component.literal(this.font.plainSubstrByWidth(text.getString(), budget) + ellipsis).withStyle(text.getStyle());
 	}
 
+	/**
+	 * Horizontal squeeze (1 = none, down to 0.75) so that the longest single word of a title fits the width instead of being broken
+	 * mid-word ("Pachycephalosaurus", "Therizinosaurus" next to an icon).
+	 */
+	static float squeeze(Font font, Component text, int width) {
+		int widest = 0;
+		for (String word : text.getString().split(" ")) {
+			widest = Math.max(widest, font.width(Component.literal(word).withStyle(text.getStyle())));
+		}
+		return widest <= width ? 1.0F : Math.max(0.75F, (float) width / widest);
+	}
+
+	static int wrapWidth(int width, float squeeze) {
+		return squeeze >= 1.0F ? width : (int) Math.ceil(width / squeeze) + 1;
+	}
+
+	private void squeezedText(GuiGraphicsExtractor graphics, FormattedCharSequence line, int x, int y, int color, float squeeze) {
+		if (squeeze >= 1.0F) {
+			graphics.text(this.font, line, x, y, color, false);
+			return;
+		}
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(x, y);
+		graphics.pose().scale(squeeze, 1.0F);
+		graphics.text(this.font, line, 0, 0, color, false);
+		graphics.pose().popMatrix();
+	}
+
 	private int drawWrapped(GuiGraphicsExtractor graphics, Component text, int x, int y, int width, int color) {
 		for (FormattedCharSequence line : this.font.split(text, width)) {
 			graphics.text(this.font, line, x, y, color, false);
@@ -661,7 +710,8 @@ public class GuideBookScreen extends Screen {
 
 	/** 16px item icon with a bold, wrapped title beside it and a rule underneath; returns the height used. */
 	private int drawIconTitle(GuiGraphicsExtractor graphics, int x, int y, ItemStack icon, Component title) {
-		List<FormattedCharSequence> lines = this.font.split(bold(title), ICON_TITLE_W);
+		float squeeze = squeeze(this.font, bold(title), ICON_TITLE_W);
+		List<FormattedCharSequence> lines = this.font.split(bold(title), wrapWidth(ICON_TITLE_W, squeeze));
 		int textH = lines.size() * 9;
 		int h = Math.max(16, textH);
 		graphics.item(icon, x, y + (h - 16) / 2);
@@ -669,8 +719,8 @@ public class GuideBookScreen extends Screen {
 		int yy = y + (h - textH) / 2 + 1;
 		int lineW = 0;
 		for (FormattedCharSequence line : lines) {
-			graphics.text(this.font, line, x + 18, yy, INK, false);
-			lineW = Math.max(lineW, this.font.width(line));
+			this.squeezedText(graphics, line, x + 18, yy, INK, squeeze);
+			lineW = Math.max(lineW, Math.round(this.font.width(line) * squeeze));
 			yy += 9;
 		}
 		graphics.fill(x, y + h + 2, x + Math.min(PAGE_W, 18 + lineW), y + h + 3, FRAME);
@@ -678,17 +728,18 @@ public class GuideBookScreen extends Screen {
 	}
 
 	private static int iconTitleH(Font font, Component title) {
-		return Math.max(16, font.split(bold(title), ICON_TITLE_W).size() * 9) + 6;
+		return Math.max(16, font.split(bold(title), wrapWidth(ICON_TITLE_W, squeeze(font, bold(title), ICON_TITLE_W))).size() * 9) + 6;
 	}
 
 	private int drawTitle(GuiGraphicsExtractor graphics, int x, int y, int width, Component title) {
 		Component bold = title.copy().withStyle(ChatFormatting.BOLD);
-		List<FormattedCharSequence> lines = this.font.split(bold, width);
+		float squeeze = squeeze(this.font, bold, width);
+		List<FormattedCharSequence> lines = this.font.split(bold, wrapWidth(width, squeeze));
 		int yy = y;
 		int lineW = 24;
 		for (FormattedCharSequence line : lines) {
-			graphics.text(this.font, line, x, yy, INK, false);
-			lineW = Math.max(lineW, this.font.width(line));
+			this.squeezedText(graphics, line, x, yy, INK, squeeze);
+			lineW = Math.max(lineW, Math.round(this.font.width(line) * squeeze));
 			yy += 9;
 		}
 		lineW = Math.min(width, lineW);
@@ -851,10 +902,11 @@ public class GuideBookScreen extends Screen {
 				+ textH(font, Component.translatable("book.dinosaurs.settings.how"));
 		fit(errors, lang, "settings.left", left);
 		for (Entry entry : contents.dinoEntries()) {
-			width(font, errors, lang, "settings." + entry.id(), entry.title(), 1, PAGE_W);
+			width(font, errors, lang, "settings." + entry.id(), entry.title(), 1, SETTINGS_SQUEEZE_W);
 		}
-		fit(errors, lang, "settings.right", titleH(font, Component.translatable("book.dinosaurs.settings.spawning"))
-				+ textH(font, Component.translatable("book.dinosaurs.settings.legend")) + 3 + 10 * contents.dinoEntries().size());
+		int settingsHead = titleH(font, Component.translatable("book.dinosaurs.settings.spawning"))
+				+ textH(font, Component.translatable("book.dinosaurs.settings.legend")) + 3;
+		fit(errors, lang, "settings.right", settingsHead + settingsRow(settingsHead, contents.dinoEntries().size()) * contents.dinoEntries().size());
 		for (String key : new String[]{"heading.crafting", "heading.shapeless", "heading.used_in", "heading.drops", "heading.book_recipe", "heading.smithing"}) {
 			width(font, errors, lang, key, bold(Component.translatable("book.dinosaurs." + key)), 1);
 		}
@@ -876,7 +928,7 @@ public class GuideBookScreen extends Screen {
 		}
 		for (Entry entry : contents.itemEntries()) {
 			width(font, errors, lang, "list." + entry.id(), entry.title(), 3, PAGE_W - 18);
-			int titleLines = font.split(bold(entry.title()), ICON_TITLE_W).size();
+			int titleLines = font.split(bold(entry.title()), wrapWidth(ICON_TITLE_W, squeeze(font, bold(entry.title()), ICON_TITLE_W))).size();
 			boolean statsPage = !entry.stats().isEmpty();
 			int l = iconTitleH(font, entry.title()) + (statsPage ? 0 : textH(font, entry.body()));
 			if (!entry.droppedBy().isEmpty()) {
@@ -924,7 +976,7 @@ public class GuideBookScreen extends Screen {
 	}
 
 	private static int titleH(Font font, Component title) {
-		return font.split(bold(title), PAGE_W).size() * 9 + 4;
+		return font.split(bold(title), wrapWidth(PAGE_W, squeeze(font, bold(title), PAGE_W))).size() * 9 + 4;
 	}
 
 	private static int textH(Font font, Component text) {
