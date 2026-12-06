@@ -180,6 +180,65 @@ SPECIES["pteranodon"] = dict(
         *legs_pair("leg", 1, 20, 2, [B(-0.5, 0, -0.5, 1, 4, 1, "dark")]),
     ])
 
+# ---------------------------------------------------------------- 1.8.0: Dilophosaurus (twin crests, neck frill)
+SPECIES["dilophosaurus"] = dict(
+    palette=dict(skin=(96, 120, 70), dark=(54, 70, 40), belly=(200, 196, 150), accent=(222, 180, 52), frill=(196, 64, 42), horn=(50, 46, 40), eye=(240, 200, 40), teeth=(240, 236, 220)),
+    pattern="stripes",
+    parts=[
+        P("body", None, (0, 11, 0), boxes=[B(-3, -3.5, -6, 6, 7, 12)]),
+        *legs_pair("leg", 2.5, 13, 2, [B(-1.5, -1, -2, 3, 6, 4), B(-1, 5, -1, 2, 5, 2), B(-1.5, 10, -3, 3, 1, 4, "dark")]),
+        *legs_pair("arm", 3, 12.5, -4.5, [B(-0.5, 0, -1, 1, 4, 2), B(-0.5, 3, -2, 1, 1, 1, "horn")]),
+        P("tail", None, (0, 9, 6), boxes=[B(-2, -2, 0, 4, 4, 9)]),
+        P("tail2", "tail", (0, 0, 9), boxes=[B(-1, -1, 0, 2, 3, 9)]),
+        P("neck", None, (0, 9, -5), boxes=[B(-1.5, -6, -2, 3, 7, 3)]),
+        P("head", "neck", (0, -6, -1), boxes=[B(-2, -3, -6, 4, 3, 6, eyes=True, teeth=True), B(-1.5, -5, -5, 1, 2, 5, "accent"), B(0.5, -5, -5, 1, 2, 5, "accent")]),
+        P("jaw", "head", (0, 0, 0), boxes=[B(-1.5, 0, -6, 3, 1, 5, "belly")]),
+        P("frill", "neck", (0, -4.5, 0), boxes=[B(-4.5, -3, 0, 9, 6, 1, "frill")]),
+    ])
+
+# ---------------------------------------------------------------- 1.8.0: Pachycephalosaurus (bony dome)
+SPECIES["pachycephalosaurus"] = dict(
+    palette=dict(skin=(140, 110, 80), dark=(80, 60, 44), belly=(214, 196, 160), accent=(110, 80, 56), horn=(232, 222, 192), eye=(30, 24, 20), teeth=(240, 236, 220)),
+    pattern="spots",
+    parts=[
+        P("body", None, (0, 12, 0), boxes=[B(-3.5, -4, -6, 7, 8, 12)]),
+        *legs_pair("leg", 3, 14, 2, [B(-1.5, -1, -2, 3, 6, 4), B(-1, 5, -1, 2, 4, 2), B(-1.5, 9, -3, 3, 1, 4, "dark")]),
+        *legs_pair("arm", 3.5, 13, -5, [B(-0.5, 0, -1, 1, 3, 1)]),
+        P("tail", None, (0, 9, 6), boxes=[B(-2.5, -2, 0, 5, 5, 9)]),
+        P("tail2", "tail", (0, 0.5, 9), boxes=[B(-1.5, -1.5, 0, 3, 3, 9)]),
+        P("neck", None, (0, 10, -5), boxes=[B(-2, -5, -3, 4, 6, 4)]),
+        P("head", "neck", (0, -5, -1), boxes=[B(-2.5, -3, -5, 5, 4, 5, eyes=True), B(-1.5, -1, -7, 3, 2, 2), B(-3, -6, -5.5, 6, 3, 6, "horn"),
+                                            B(-3.5, -4, -1, 1, 1, 1, "dark"), B(2.5, -4, -1, 1, 1, 1, "dark"), B(-3.5, -4, -3, 1, 1, 1, "dark"), B(2.5, -4, -3, 1, 1, 1, "dark")]),
+    ])
+
+# ---------------------------------------------------------------- 1.8.0: Therizinosaurus (feathered, giant claws)
+SPECIES["therizinosaurus"] = dict(
+    palette=dict(skin=(150, 128, 90), feather=(120, 100, 70), dark=(70, 56, 40), belly=(200, 184, 150), accent=(90, 70, 50), horn=(232, 228, 212), eye=(30, 24, 20), teeth=(240, 236, 220)),
+    pattern="back_dark",
+    parts=[
+        P("body", None, (0, 8, 0), boxes=[B(-4, -6, -5, 8, 12, 10, "feather")]),
+        *legs_pair("leg", 3, 13, 1, [B(-2, -1, -2, 4, 6, 5, "feather"), B(-1.5, 5, -1, 3, 4, 3), B(-2, 9, -3, 4, 2, 5, "dark")]),
+        *legs_pair("arm", 4.5, 4, -4, [B(-1, 0, -1, 2, 7, 2, "feather"), B(-1, 7, -1, 2, 1, 2), B(-1.5, 8, -2, 1, 7, 1, "horn"), B(0, 8, -2, 1, 6, 1, "horn")]),
+        P("tail", None, (0, 9, 5), boxes=[B(-2.5, -2, 0, 5, 4, 8, "feather")]),
+        P("tail2", "tail", (0, 0, 8), boxes=[B(-1.5, -1, 0, 3, 3, 7, "feather")]),
+        P("neck", None, (0, 3, -4), rot=(0.2, 0, 0), boxes=[B(-1.5, -10, -2, 3, 11, 3, "feather")]),
+        P("head", "neck", (0, -10, -0.5), rot=(-0.2, 0, 0), boxes=[B(-1.5, -2, -4, 3, 3, 4, eyes=True), B(-1, -1, -6, 2, 2, 2, "horn")]),
+    ])
+
+# ---------------------------------------------------------------- 1.8.0: Quetzalcoatlus (giant pterosaur, flying mount)
+SPECIES["quetzalcoatlus"] = dict(
+    palette=dict(skin=(210, 200, 186), dark=(80, 70, 62), belly=(236, 232, 222), accent=(196, 72, 42), wing=(150, 116, 96), horn=(222, 192, 120), eye=(20, 16, 14), teeth=(240, 236, 220)),
+    pattern="none",
+    parts=[
+        P("body", None, (0, 16, 0), boxes=[B(-3, -3, -5, 6, 5, 10)]),
+        P("neck", None, (0, 14, -5), rot=(0.5, 0, 0), boxes=[B(-1, -8, -2, 2, 9, 2)]),
+        P("head", "neck", (0, -8, 0), rot=(-0.5, 0, 0), boxes=[B(-1.5, -2, -3, 3, 3, 4, eyes=True), B(-1, -1, -13, 2, 2, 10, "horn"), B(-0.5, -6, -2, 1, 4, 6, "accent")]),
+        P("right_wing", None, (-3, 14.5, -3), boxes=[B(-24, 0, -2, 24, 1, 9, "wing"), B(-24, -1, -2, 24, 1, 1, "skin")]),
+        P("left_wing", None, (3, 14.5, -3), boxes=[B(0, 0, -2, 24, 1, 9, "wing"), B(0, -1, -2, 24, 1, 1, "skin")]),
+        *legs_pair("leg", 1.5, 18, 3, [B(-0.5, 0, -0.5, 1, 6, 1, "dark")]),
+        P("tail", None, (0, 15, 5), boxes=[B(-1, -1, 0, 2, 2, 3)]),
+    ])
+
 EGGS = {  # base, spots
     "t_rex": ((104, 88, 62), (176, 160, 122)),
     "velociraptor": ((150, 104, 62), (40, 34, 30)),
@@ -191,7 +250,13 @@ EGGS = {  # base, spots
     "parasaurolophus": ((86, 110, 120), (196, 120, 50)),
     "megalodon": ((70, 82, 98), (220, 224, 226)),
     "pteranodon": ((196, 186, 168), (170, 64, 44)),
+    "dilophosaurus": ((96, 120, 70), (222, 180, 52)),
+    "pachycephalosaurus": ((140, 110, 80), (232, 222, 192)),
+    "therizinosaurus": ((120, 100, 70), (232, 228, 212)),
+    "quetzalcoatlus": ((210, 200, 186), (196, 72, 42)),
 }
+# Egg textures retouched by hand after generation: never overwritten.
+HAND_EDITED_EGGS = {"velociraptor", "spinosaurus"}
 
 # ----------------------------------------------------------------------------------------- packing
 def pack(parts):
@@ -331,7 +396,9 @@ def main():
                 paint(img, b, sp["palette"], sp["pattern"], rng)
         img.save(os.path.join(TEX_DIR, name + ".png"))
         methods.append(java_for(name, sp["parts"], tw, th))
-        egg(*EGGS[name], rng).save(os.path.join(EGG_DIR, name + "_spawn_egg.png"))
+        egg_img = egg(*EGGS[name], rng)
+        if name not in HAND_EDITED_EGGS:
+            egg_img.save(os.path.join(EGG_DIR, name + "_spawn_egg.png"))
     java = """// GENERATED by tools/gen_assets.py - do not edit by hand.
 package net.vsh33.dinosaurs.client;
 

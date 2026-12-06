@@ -1,5 +1,6 @@
 package net.vsh33.dinosaurs.client.book;
 
+import net.vsh33.dinosaurs.recipe.RocketIngredient;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.Holder;
@@ -108,7 +109,7 @@ public final class GuideBookContents {
 		if (entry.icon().is(ModItems.DINOSAUR_BONE_BOW)) {
 			return BOW_REFERENCE;
 		}
-		if (entry.icon().is(ModItems.DINOSAUR_CLAW)) {
+		if (entry.icon().is(ModItems.DINOSAUR_CLAW) || entry.icon().is(ModItems.CLAW_SCYTHE)) {
 			return CLAW_REFERENCE;
 		}
 		return entry.icon().is(ModItems.DINOSAUR_CHESTPLATE) ? ARMOR_REFERENCE : STATS_REFERENCE;
@@ -149,12 +150,16 @@ public final class GuideBookContents {
 				dino("velociraptor", ModEntities.VELOCIRAPTOR, bone, new ItemStack(ModItems.RAPTOR_CLAW)),
 				dino("spinosaurus", ModEntities.SPINOSAURUS, dinoBones, meal),
 				dino("megalodon", ModEntities.MEGALODON, bone, meal, new ItemStack(ModItems.MEGALODON_TOOTH)),
+				dino("dilophosaurus", ModEntities.DILOPHOSAURUS, bone, new ItemStack(ModItems.VENOM_SAC)),
 				dino("triceratops", ModEntities.TRICERATOPS, dinoBones, meal, new ItemStack(ModItems.TRICERATOPS_HORN)),
 				dino("stegosaurus", ModEntities.STEGOSAURUS, dinoBones, meal),
 				dino("ankylosaurus", ModEntities.ANKYLOSAURUS, dinoBones, meal),
 				dino("brachiosaurus", ModEntities.BRACHIOSAURUS, dinoBones, meal, new ItemStack(ModItems.BRACHIOSAURUS_HIDE)),
 				dino("parasaurolophus", ModEntities.PARASAUROLOPHUS, dinoBones, new ItemStack(ModItems.PARASAUROLOPHUS_CREST)),
-				dino("pteranodon", ModEntities.PTERANODON, bone));
+				dino("pachycephalosaurus", ModEntities.PACHYCEPHALOSAURUS, dinoBones, meal),
+				dino("therizinosaurus", ModEntities.THERIZINOSAURUS, dinoBones, meal, new ItemStack(ModItems.THERIZINOSAURUS_CLAW)),
+				dino("pteranodon", ModEntities.PTERANODON, bone),
+				dino("quetzalcoatlus", ModEntities.QUETZALCOATLUS, bone));
 
 		RecipeGrid amulet = shaped(new ItemStack(ModItems.AMULET_OF_DINO_PROTECTION),
 				Items.STRING, Items.GOLD_INGOT, Items.STRING,
@@ -191,6 +196,17 @@ public final class GuideBookContents {
 		Entry armor = new Entry("dinosaur_armor", armorIcon, Component.translatable("book.dinosaurs.title.dinosaur_armor"),
 				Component.translatable("book.dinosaurs.item.dinosaur_armor"), null, null, List.of(), List.of(chestplate, leggings, boots),
 				List.of(), armorStats(), List.of(ModItems.DINOSAUR_LEGGINGS, ModItems.DINOSAUR_BOOTS));
+		// 1.8.0
+		RecipeGrid scythe = shaped(new ItemStack(ModItems.CLAW_SCYTHE),
+				ModItems.THERIZINOSAURUS_CLAW, ModItems.THERIZINOSAURUS_CLAW, Items.DIAMOND,
+				null, Items.STICK, null,
+				null, Items.STICK, null);
+		RecipeGrid flying1 = flyingSaddleRecipe(1);
+		RecipeGrid flying2 = flyingSaddleRecipe(2);
+		RecipeGrid venomArrows = shapedStacks(ModItems.venomArrows(8), arrowsAround(new ItemStack(ModItems.VENOM_SAC)));
+		Entry flyingSaddle = new Entry("flying_saddle", new ItemStack(ModItems.FLYING_SADDLE), Component.translatable("book.dinosaurs.title.flying_saddle"),
+				Component.translatable("book.dinosaurs.item.flying_saddle"), null, null, List.of(), List.of(flying1, flying2),
+				List.of(), List.of(), List.of(ModItems.FLYING_SADDLE_II, ModItems.FLYING_SADDLE_III));
 		RecipeGrid leather = shapeless(new ItemStack(Items.LEATHER, 2), List.of(new ItemStack(ModItems.BRACHIOSAURUS_HIDE)));
 
 		List<Entry> items = List.of(
@@ -204,6 +220,8 @@ public final class GuideBookContents {
 				item("dinosaur_upgrade_smithing_template", t, List.of(upgrade, upgradeCopy), List.of()),
 				item("dinosaur_bone_bow", ModItems.DINOSAUR_BONE_BOW, List.of(boneBow), List.of(), bowStats()),
 				item("dinosaur_claw", ModItems.DINOSAUR_CLAW, List.of(claw), List.of(), clawStats()),
+				item("claw_scythe", ModItems.CLAW_SCYTHE, List.of(scythe), List.of(), scytheStats()),
+				flyingSaddle,
 				// Bone meal (1 -> 4) is named in the text; three grids do not fit on one page.
 				item("dinosaur_bones", ModItems.DINOSAUR_BONES, List.of(boneBow, upgrade), BONE_DROPPERS),
 				item("t_rex_tooth", ModItems.T_REX_TOOTH, List.of(amulet, claw), List.of(ModEntities.T_REX)),
@@ -213,7 +231,9 @@ public final class GuideBookContents {
 				item("megalodon_tooth", ModItems.MEGALODON_TOOTH, List.of(amulet, chestplate), List.of(ModEntities.MEGALODON)),
 				item("brachiosaurus_hide", ModItems.BRACHIOSAURUS_HIDE, List.of(saddle, leather), List.of(ModEntities.BRACHIOSAURUS)),
 				item("triceratops_horn", ModItems.TRICERATOPS_HORN, List.of(guideBookRecipe()), List.of(ModEntities.TRICERATOPS)),
-				item("parasaurolophus_crest", ModItems.PARASAUROLOPHUS_CREST, List.of(saddle, leggings), List.of(ModEntities.PARASAUROLOPHUS)));
+				item("parasaurolophus_crest", ModItems.PARASAUROLOPHUS_CREST, List.of(saddle, leggings), List.of(ModEntities.PARASAUROLOPHUS)),
+				item("venom_sac", ModItems.VENOM_SAC, List.of(venomArrows), List.of(ModEntities.DILOPHOSAURUS)),
+				item("therizinosaurus_claw", ModItems.THERIZINOSAURUS_CLAW, List.of(scythe), List.of(ModEntities.THERIZINOSAURUS)));
 
 		List<Category> categories = List.of(
 				new Category("dinosaurs", Location.dinoList(), new ItemStack(ModItems.TAB_ICON),
@@ -253,6 +273,10 @@ public final class GuideBookContents {
 		if (type == ModEntities.BRACHIOSAURUS) return new Framing(11.0F, 0.0F, true);
 		if (type == ModEntities.PARASAUROLOPHUS) return new Framing(19.0F, 0.0F, true);
 		if (type == ModEntities.MEGALODON) return new Framing(7.5F, 0.5F, false); // 1.7.0: the shark is twice as big
+		if (type == ModEntities.DILOPHOSAURUS) return new Framing(26.0F, 0.0F, true);
+		if (type == ModEntities.PACHYCEPHALOSAURUS) return new Framing(27.0F, 0.0F, true);
+		if (type == ModEntities.THERIZINOSAURUS) return new Framing(13.0F, 0.0F, true);
+		if (type == ModEntities.QUETZALCOATLUS) return new Framing(17.0F, 0.0F, true);
 		return new Framing(24.0F, 0.0F, false);
 	}
 
@@ -407,10 +431,38 @@ public final class GuideBookContents {
 		return enchantable == null ? 0 : enchantable.value();
 	}
 
-	/** Large dinosaurs whose bones are Dinosaur Bones (must match DINO_BONES in tools/gen_data.py). */
+	/** Large dinosaurs whose bones are Dinosaur Bones (must match DINO_BONES in tools/gen_data.py and tools/gen_180.py). */
 	public static final List<EntityType<? extends Mob>> BONE_DROPPERS = List.of(ModEntities.T_REX, ModEntities.SPINOSAURUS,
 			ModEntities.BRACHIOSAURUS, ModEntities.TRICERATOPS, ModEntities.STEGOSAURUS, ModEntities.ANKYLOSAURUS,
-			ModEntities.PARASAUROLOPHUS);
+			ModEntities.PARASAUROLOPHUS, ModEntities.PACHYCEPHALOSAURUS, ModEntities.THERIZINOSAURUS);
+
+	/**
+	 * Flying Saddle recipes (1.8.0): tier 1 = Dinosaur Saddle, 4 Phantom Membranes (edges) and 4 duration-1 rockets (corners);
+	 * tier 2/3 = the previous saddle with 4 rockets of duration 2/3 around it (plus shape).
+	 */
+	public static RecipeGrid flyingSaddleRecipe(int tier) {
+		ItemStack rocket = RocketIngredient.rocket(tier);
+		ItemStack none = ItemStack.EMPTY;
+		if (tier == 1) {
+			ItemStack m = new ItemStack(Items.PHANTOM_MEMBRANE);
+			return shapedStacks(ModItems.flyingSaddle(1), rocket, m, rocket, m, new ItemStack(ModItems.DINOSAUR_SADDLE), m, rocket, m, rocket);
+		}
+		return shapedStacks(ModItems.flyingSaddle(tier), none, rocket, none, rocket, ModItems.flyingSaddle(tier - 1), rocket, none, rocket, none);
+	}
+
+	private static ItemStack[] arrowsAround(ItemStack center) {
+		ItemStack a = new ItemStack(Items.ARROW);
+		return new ItemStack[] {a, a, a, a, center, a, a, a, a};
+	}
+
+	private static RecipeGrid shapedStacks(ItemStack result, ItemStack... pattern) {
+		List<List<ItemStack>> slots = new ArrayList<>(9);
+		for (int i = 0; i < 9; i++) {
+			ItemStack stack = i < pattern.length ? pattern[i] : ItemStack.EMPTY;
+			slots.add(stack.isEmpty() ? List.of() : List.of(stack));
+		}
+		return new RecipeGrid(true, List.copyOf(slots), result);
+	}
 
 	/** Bone bow vs. vanilla bow, from the bow's own constants. Damage is a full-charge arrow without Power. */
 	public static List<StatRow> bowStats() {
@@ -430,7 +482,15 @@ public final class GuideBookContents {
 	 * base 3 blocks, plus the item's modifier: the claw is a fist weapon, 0.5 shorter).
 	 */
 	public static List<StatRow> clawStats() {
-		ItemStack ours = new ItemStack(ModItems.DINOSAUR_CLAW);
+		return weaponStats(new ItemStack(ModItems.DINOSAUR_CLAW));
+	}
+
+	/** Claw Scythe (1.8.0) vs. netherite sword: same table as the claw (its sweep is explained in the text). */
+	public static List<StatRow> scytheStats() {
+		return weaponStats(new ItemStack(ModItems.CLAW_SCYTHE));
+	}
+
+	private static List<StatRow> weaponStats(ItemStack ours) {
 		EquipmentSlot hand = EquipmentSlot.MAINHAND;
 		return List.of(
 				new StatRow(Component.translatable("book.dinosaurs.stats.attack_damage"), num(1 + attr(ours, Attributes.ATTACK_DAMAGE, hand)),

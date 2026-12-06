@@ -30,6 +30,8 @@ public class XaeroRadarScreenshotTest implements FabricClientGameTest {
 			{"dinosaurs:triceratops", "-10", "0"}, {"dinosaurs:stegosaurus", "10", "0"}, {"dinosaurs:ankylosaurus", "-8", "8"},
 			{"dinosaurs:brachiosaurus", "0", "10"}, {"dinosaurs:parasaurolophus", "8", "8"}, {"dinosaurs:megalodon", "-4", "-15"},
 			{"dinosaurs:pteranodon", "4", "-15"},
+			{"dinosaurs:dilophosaurus", "-15", "-3"}, {"dinosaurs:pachycephalosaurus", "15", "-3"}, {"dinosaurs:therizinosaurus", "-15", "5"},
+			{"dinosaurs:quetzalcoatlus", "15", "5"},
 			{"minecraft:pig", "-4", "-3"}, {"minecraft:spider", "4", "-3"}, {"minecraft:cow", "-4", "4"}, {"minecraft:creeper", "4", "4"},
 	};
 
@@ -79,7 +81,7 @@ public class XaeroRadarScreenshotTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (TrimScreenshotTest.ONLY || TriceratopsUpdateScreenshotTest.ONLY || HelmetZFightScreenshotTest.ONLY) {
+		if (TrimScreenshotTest.ONLY || TriceratopsUpdateScreenshotTest.ONLY || HelmetZFightScreenshotTest.ONLY || Update180ScreenshotTest.ONLY) {
 			return; // -PtrimOnly run: only the trim screenshots
 		}
 		checkIconDefinitions(context);
