@@ -61,7 +61,7 @@ public class Pteranodon extends PathfinderMob {
 	}
 
 	@Override
-	protected void checkFallDamage(double ya, boolean onGround, BlockState onState, BlockPos pos) {
+	protected void checkFallDamage(boolean onGround, BlockState onState, BlockPos pos) {
 	}
 
 	@Override

@@ -64,11 +64,11 @@ public final class DinoConfig {
 	/** The species' own weight from the config (its default if missing). */
 	public int spawnWeight(EntityType<?> type) {
 		Integer value = spawnWeights.get(key(type));
-		return value == null ? ModEntities.defaultSpawnWeight(type) : Mth.clamp(value, 0, MAX_WEIGHT);
+		return value == null ? ModEntities.defaultSpawnWeight(type) : Math.clamp(value, 0, MAX_WEIGHT);
 	}
 
 	public void setSpawnWeight(EntityType<?> type, int weight) {
-		spawnWeights.put(key(type), Mth.clamp(weight, 0, MAX_WEIGHT));
+		spawnWeights.put(key(type), Math.clamp(weight, 0, MAX_WEIGHT));
 	}
 
 	/**
@@ -78,7 +78,7 @@ public final class DinoConfig {
 	 */
 	public int effectiveSpawnWeight(EntityType<?> type) {
 		int base = spawnWeight(type);
-		int percent = Mth.clamp(spawnFrequencyPercent, 0, MAX_FREQUENCY_PERCENT);
+		int percent = Math.clamp(spawnFrequencyPercent, 0, MAX_FREQUENCY_PERCENT);
 		if (base == 0 || percent == 0) {
 			return 0;
 		}
@@ -106,11 +106,11 @@ public final class DinoConfig {
 			Boolean value = spawning == null ? null : spawning.get(key(type));
 			ordered.put(key(type), value == null || value);
 			Integer weight = spawnWeights == null ? null : spawnWeights.get(key(type));
-			weights.put(key(type), weight == null ? ModEntities.defaultSpawnWeight(type) : Mth.clamp(weight, 0, MAX_WEIGHT));
+			weights.put(key(type), weight == null ? ModEntities.defaultSpawnWeight(type) : Math.clamp(weight, 0, MAX_WEIGHT));
 		}
 		spawning = ordered;
 		spawnWeights = weights;
-		spawnFrequencyPercent = Mth.clamp(spawnFrequencyPercent, 0, MAX_FREQUENCY_PERCENT);
+		spawnFrequencyPercent = Math.clamp(spawnFrequencyPercent, 0, MAX_FREQUENCY_PERCENT);
 	}
 
 	public static void save() {

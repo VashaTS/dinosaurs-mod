@@ -279,7 +279,7 @@ public final class ModItems {
 		for (EntityType<? extends Mob> type : ModEntities.ALL) {
 			String name = BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath() + "_spawn_egg";
 			ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Dinosaurs.id(name));
-			Item egg = new SpawnEggItem(new Item.Properties().spawnEgg(type).setId(key));
+			Item egg = new SpawnEggItem(new Item.Properties().spawns(type).setId(key));
 			SPAWN_EGGS.add(Registry.register(BuiltInRegistries.ITEM, key, egg));
 		}
 

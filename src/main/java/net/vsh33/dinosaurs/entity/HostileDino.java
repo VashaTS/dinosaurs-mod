@@ -210,7 +210,7 @@ public class HostileDino extends Monster implements AttackAnimated, OwnableEntit
 				this.collar(player);
 				stack.consume(1, player);
 				this.level().playSound(null, this, SoundEvents.ARMOR_EQUIP_LEATHER.value(), this.getSoundSource(), 1.0F, 0.8F);
-				this.level().playSound(null, this, SoundEvents.CHAIN_PLACE, this.getSoundSource(), 1.0F, 1.0F);
+				this.level().playSound(null, this, SoundEvents.CHAIN.placeSound().orElseThrow().value(), this.getSoundSource(), 1.0F, 1.0F);
 				((ServerLevel) this.level()).sendParticles(ParticleTypes.HEART, this.getX(), this.getEyeY(), this.getZ(), 7, 0.8, 0.5, 0.8, 0.02);
 				player.sendOverlayMessage(Component.translatable("message.dinosaurs.dino_collar.collared").withStyle(ChatFormatting.GREEN));
 			}

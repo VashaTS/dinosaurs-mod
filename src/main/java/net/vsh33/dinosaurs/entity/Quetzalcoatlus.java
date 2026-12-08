@@ -126,11 +126,11 @@ public class Quetzalcoatlus extends Pteranodon implements OwnableEntity {
 	}
 
 	public void setSaddleTier(int tier) {
-		this.entityData.set(DATA_SADDLE_TIER, Mth.clamp(tier, 0, 3));
+		this.entityData.set(DATA_SADDLE_TIER, Math.clamp(tier, 0, 3));
 	}
 
 	public static double flightSpeed(int tier) {
-		return TIER_SPEED[Mth.clamp(tier, 0, 3)];
+		return TIER_SPEED[Math.clamp(tier, 0, 3)];
 	}
 
 	@Override

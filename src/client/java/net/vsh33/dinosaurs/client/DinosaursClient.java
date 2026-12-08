@@ -1,7 +1,9 @@
 package net.vsh33.dinosaurs.client;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -42,7 +44,7 @@ public class DinosaursClient implements ClientModInitializer {
 		register(ModEntities.PACHYCEPHALOSAURUS, "pachycephalosaurus", DinoModelLayers::createPachycephalosaurus, 1.3F, 0.7F, 0.9F, false);
 		register(ModEntities.THERIZINOSAURUS, "therizinosaurus", DinoModelLayers::createTherizinosaurus, 1.8F, 1.0F, 0.6F, false);
 		register(ModEntities.QUETZALCOATLUS, "quetzalcoatlus", DinoModelLayers::createQuetzalcoatlus, 2.0F, 1.0F, 1.0F, false);
-		EntityRendererRegistry.register(ModEntities.VENOM_SPIT, ThrownItemRenderer::new);
+		registerRenderer(ModEntities.VENOM_SPIT, ThrownItemRenderer::new);
 		// Quetzalcoatlus: the Sprint key flies down (Jump flies up), like the happy ghast's controls plus a down key.
 		Quetzalcoatlus.descendKey = () -> Minecraft.getInstance().options.keySprint.isDown();
 
@@ -95,7 +97,7 @@ public class DinosaursClient implements ClientModInitializer {
 	private static void register(EntityType<? extends Mob> type, String name, Supplier<LayerDefinition> layer, float scale, float shadow, float walk, boolean swimmer) {
 		ModelLayerLocation location = new ModelLayerLocation(Dinosaurs.id(name), "main");
 		ModelLayerRegistry.registerModelLayer(location, layer::get);
-		EntityRendererRegistry.<Mob>register(type, context -> {
+		DinosaursClient.<Mob>registerRenderer(type, context -> {
 			DinoRenderer renderer = new DinoRenderer(context,
 					new DinoModel(context.bakeLayer(location), walk, swimmer),
 					Dinosaurs.id("textures/entity/" + name + ".png"), scale, shadow);
@@ -112,5 +114,10 @@ public class DinosaursClient implements ClientModInitializer {
 			}
 			return renderer;
 		});
+	}
+
+	// 26.4: entity renderers live in a client registry keyed by the entity type id (Fabric's EntityRendererRegistry was removed).
+	private static <T extends net.minecraft.world.entity.Entity> void registerRenderer(EntityType<? extends T> type, net.minecraft.client.renderer.entity.EntityRendererProvider<T> provider) {
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
 	}
 }

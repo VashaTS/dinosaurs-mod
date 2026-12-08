@@ -55,8 +55,8 @@ public class DinoModel extends EntityModel<DinoRenderState> {
 
 		ModelPart look = head != null ? head : null;
 		if (look != null && !swimmer) {
-			float yaw = Mth.clamp(state.yRot, -60.0F, 60.0F) * deg;
-			float pitch = Mth.clamp(state.xRot, -30.0F, 30.0F) * deg;
+			float yaw = Math.clamp(state.yRot, -60.0F, 60.0F) * deg;
+			float pitch = Math.clamp(state.xRot, -30.0F, 30.0F) * deg;
 			if (neck != null) {
 				neck.yRot += yaw * 0.5F;
 				look.yRot += yaw * 0.5F;
