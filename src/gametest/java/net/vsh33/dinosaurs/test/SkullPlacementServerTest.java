@@ -29,6 +29,29 @@ import net.minecraft.resources.ResourceKey;
 /** 1.8.2: the T-Rex Skull keeps its item id and can be placed on the floor or a wall like a Dragon Head. */
 public class SkullPlacementServerTest {
 	@GameTest
+	public void placedSkullModelsUseBlockAtlasTextures(GameTestHelper helper) throws Exception {
+		for (String path : new String[] {
+				"/assets/dinosaurs/models/block/t_rex_skull.json",
+				"/assets/dinosaurs/models/block/t_rex_skull_head.json",
+				"/assets/dinosaurs/models/block/t_rex_skull_jaw.json"}) {
+			try (var in = Dinosaurs.class.getResourceAsStream(path)) {
+				helper.assertTrue(in != null, "missing " + path);
+				String json = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+				helper.assertTrue(!json.contains("dinosaurs:item/t_rex_skull"),
+						path + " must not use item-atlas textures (block models would bake as the missing cube)");
+				helper.assertTrue(json.contains("dinosaurs:block/t_rex_skull"), path + " must reference block-atlas textures");
+			}
+		}
+		for (String tex : new String[] {"bone", "jaw", "dark", "tooth"}) {
+			String path = "/assets/dinosaurs/textures/block/t_rex_skull_" + tex + ".png";
+			try (var in = Dinosaurs.class.getResourceAsStream(path)) {
+				helper.assertTrue(in != null, "missing block atlas texture " + path);
+			}
+		}
+		helper.succeed();
+	}
+
+	@GameTest
 	public void skullItemIdAndHelmetStayIntact(GameTestHelper helper) {
 		helper.assertTrue(BuiltInRegistries.ITEM.getKey(ModItems.T_REX_SKULL).equals(Dinosaurs.id("t_rex_skull")),
 				"item id must stay dinosaurs:t_rex_skull");
