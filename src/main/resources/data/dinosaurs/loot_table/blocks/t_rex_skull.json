@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinosaurs:t_rex_skull"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "dinosaurs:blocks/t_rex_skull"
+}
