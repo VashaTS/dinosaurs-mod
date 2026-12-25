@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.2
+
+* **The T-Rex Skull can be placed**, like a Dragon Head. The item id stays `dinosaurs:t_rex_skull`, so skulls already in
+  worlds and inventories, T. rex drops and the T-Rex Skull Helmet recipe keep working.
+  * On the floor it rotates in 16 directions; on a wall it faces out in the four cardinal directions.
+  * Breaking a placed skull drops the T-Rex Skull item.
+  * The placed skull uses the same 3D model and textures as the item and the helmet. Powered by redstone, the jaw chatters
+    like a Dragon Head.
+  * The raw skull is still not wearable: the crafted T-Rex Skull Helmet keeps its recipe, stats and behaviour.
+
 ## 1.7.4
 
 * **Fix: z-fighting on the sides of the T-Rex Skull, T-Rex Skull Helmet and Dragon Skull Helmet.** Overlay cubes
