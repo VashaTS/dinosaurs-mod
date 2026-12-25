@@ -1,10 +1,10 @@
 {
  "textures": {
-  "bone": "dinosaurs:item/t_rex_skull_bone",
-  "jaw": "dinosaurs:item/t_rex_skull_jaw",
-  "dark": "dinosaurs:item/t_rex_skull_dark",
-  "tooth": "dinosaurs:item/t_rex_skull_tooth",
-  "particle": "dinosaurs:item/t_rex_skull_bone"
+  "bone": "dinosaurs:block/t_rex_skull_bone",
+  "jaw": "dinosaurs:block/t_rex_skull_jaw",
+  "dark": "dinosaurs:block/t_rex_skull_dark",
+  "tooth": "dinosaurs:block/t_rex_skull_tooth",
+  "particle": "dinosaurs:block/t_rex_skull_bone"
  },
  "elements": [
   {
