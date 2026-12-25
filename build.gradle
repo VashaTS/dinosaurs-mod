@@ -155,6 +155,13 @@ tasks.matching { it.name == "runClientGameTest" }.configureEach {
 	if (project.findProperty("helmetZfShots")) {
 		systemProperty "dinosaurs.helmetZfShots", project.property("helmetZfShots")
 	}
+	// -PskullPlaceOnly=true: run only the 1.8.2 placeable T-Rex Skull screenshots. -PskullPlaceShots=dir (default /workspace/dino-skull-place).
+	if (project.findProperty("skullPlaceOnly")) {
+		systemProperty "dinosaurs.skullPlaceOnly", "true"
+	}
+	if (project.findProperty("skullPlaceShots")) {
+		systemProperty "dinosaurs.skullPlaceShots", project.property("skullPlaceShots")
+	}
 }
 
 if (project.findProperty("xaeroJar")) {

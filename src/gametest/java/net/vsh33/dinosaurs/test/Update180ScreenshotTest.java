@@ -60,7 +60,8 @@ public class Update180ScreenshotTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		if (!ONLY && (TrimScreenshotTest.ONLY || XaeroRadarScreenshotTest.ONLY || ClawScreenshotTest.ONLY || CollarScreenshotTest.ONLY
-				|| MegalodonScreenshotTest.ONLY || HelmetZFightScreenshotTest.ONLY || TriceratopsUpdateScreenshotTest.ONLY)) {
+				|| MegalodonScreenshotTest.ONLY || HelmetZFightScreenshotTest.ONLY || TriceratopsUpdateScreenshotTest.ONLY
+				|| SkullPlacementScreenshotTest.ONLY)) {
 			return;
 		}
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
