@@ -7,7 +7,7 @@
   * On the floor it rotates in 16 directions; on a wall it faces out in the four cardinal directions.
   * Breaking a placed skull drops the T-Rex Skull item.
   * The placed skull uses the same 3D model and textures as the item and the helmet. Powered by redstone, the jaw chatters
-    like a Dragon Head. The placed models use block-atlas copies of those textures so the skull draws in the world.
+    like a Dragon Head, opening downward. The placed models use block-atlas copies of those textures so the skull draws in the world.
   * The raw skull is still not wearable: the crafted T-Rex Skull Helmet keeps its recipe, stats and behaviour.
 
 ## 1.7.4
