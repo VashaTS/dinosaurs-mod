@@ -25,10 +25,13 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.vsh33.dinosaurs.block.ModBlocks;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -108,8 +111,11 @@ public final class ModItems {
 	 */
 	public static final Item DINO_COLLAR = register("dino_collar", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
-	// Rare T. rex drop (killed by a player: 20%, +10% per Looting level, up to 50%) -> T-Rex Skull Helmet
-	public static final Item T_REX_SKULL = register("t_rex_skull", Item::new, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+	// Rare T. rex drop (killed by a player: 20%, +10% per Looting level, up to 50%) -> T-Rex Skull Helmet.
+	// 1.8.2: same item id, now a floor-and-wall block item like the Dragon Head. The crafted helmet stays the wearable.
+	public static final Item T_REX_SKULL = register("t_rex_skull",
+			properties -> new StandingAndWallBlockItem(ModBlocks.T_REX_SKULL, ModBlocks.T_REX_WALL_SKULL, properties, Direction.DOWN),
+			new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
 	/** Netherite ingot or another skull repair the helmet (#dinosaurs:repairs_t_rex_skull_helmet). */
 	public static final TagKey<Item> REPAIRS_T_REX_SKULL_HELMET = TagKey.create(Registries.ITEM, Dinosaurs.id("repairs_t_rex_skull_helmet"));
 	/**

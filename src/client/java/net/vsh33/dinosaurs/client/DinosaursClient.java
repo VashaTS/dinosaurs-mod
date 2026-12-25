@@ -2,6 +2,7 @@ package net.vsh33.dinosaurs.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.object.builder.v1.client.model.FabricModelPredicateProviderRegistry;
@@ -22,6 +23,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import java.util.function.Supplier;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.vsh33.dinosaurs.block.ModBlocks;
 import net.vsh33.dinosaurs.entity.Quetzalcoatlus;
 
 public class DinosaursClient implements ClientModInitializer {
@@ -33,6 +35,8 @@ public class DinosaursClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ModelLoadingPlugin.register(context -> context.addModels(CLAW_HELD_ID));
+		TRexSkullModels.register();
+		BlockEntityRenderers.register(ModBlocks.T_REX_SKULL_ENTITY, TRexSkullBlockRenderer::new);
 		// Bone Bow draw animation (item model overrides): "pulling" while drawn, "pull" 0..1 over its 15-tick draw.
 		FabricModelPredicateProviderRegistry.register(ModItems.DINOSAUR_BONE_BOW, Dinosaurs.id("pulling"),
 				(stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
@@ -75,6 +79,7 @@ public class DinosaursClient implements ClientModInitializer {
 				lines.add(Component.translatable("item.dinosaurs.dinosaur_saddle.desc").withStyle(ChatFormatting.GRAY));
 			} else if (stack.getItem() == ModItems.T_REX_SKULL) {
 				lines.add(Component.translatable("item.dinosaurs.t_rex_skull.desc").withStyle(ChatFormatting.GRAY));
+				lines.add(Component.translatable("item.dinosaurs.t_rex_skull.desc2").withStyle(ChatFormatting.DARK_GRAY));
 			} else if (stack.getItem() == ModItems.T_REX_SKULL_HELMET) {
 				lines.add(Component.translatable("item.dinosaurs.t_rex_skull_helmet.desc").withStyle(ChatFormatting.GRAY));
 			} else if (stack.getItem() == ModItems.DRAGON_SKULL_HELMET) {
