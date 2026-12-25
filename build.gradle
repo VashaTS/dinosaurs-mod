@@ -77,6 +77,10 @@ loom {
 				// -PhelmetZfOnly=true: only the 1.7.4 skull-helmet z-fighting close-ups
 				vmArg "-Ddinosaurs.helmetZf=true"
 			}
+			if (project.findProperty("skullPlaceOnly")) {
+				// -PskullPlaceOnly=true: only the 1.8.2 placeable T-Rex Skull screenshots
+				vmArg "-Ddinosaurs.skullPlaceOnly=true"
+			}
 			runDir "build/clientsmoke"
 			source sourceSets.gametest
 		}
