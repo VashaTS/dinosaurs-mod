@@ -112,10 +112,16 @@ def skull_elements():
     # Open mouth: dark inside between the jaws.
     e.append(box((4, 4.5, -11.5), (12, 6.5, 1.5), D))
     # Lower jaw: front under the snout, side bars running back to the hinge.
-    e.append(box((3.5, 2, -10.5), (12.5, 4.5, 3), J))
-    e.append(box((4.5, 2.2, -12), (11.5, 4.3, -10.5), J))
-    e.append(box((3.1, 1.6, -9), (3.6, 4.7, 1), J))
-    e.append(box((12.4, 1.6, -9), (12.9, 4.7, 1), J))
+    # Tagged so the placed skull can open the jaw (redstone), like a Dragon Head.
+    for jaw_box in (
+        ((3.5, 2, -10.5), (12.5, 4.5, 3), J),
+        ((4.5, 2.2, -12), (11.5, 4.3, -10.5), J),
+        ((3.1, 1.6, -9), (3.6, 4.7, 1), J),
+        ((12.4, 1.6, -9), (12.9, 4.7, 1), J),
+    ):
+        piece = box(*jaw_box)
+        piece["jaw"] = True
+        e.append(piece)
     # Teeth: long upper teeth of different lengths along the snout edge, shorter lower teeth pointing up.
     for z, length in ((-10.5, 2.0), (-8, 2.5), (-5.5, 2.3), (-3, 1.9), (-0.5, 1.5)):
         e.append(box((3.2, 6.5 - length, z), (4.2, 6.6, z + 1), T))
@@ -124,9 +130,19 @@ def skull_elements():
         e.append(box((x, 5, -12.6), (x + 1, 7.1, -11.6), T))
     # Lower teeth sit a hair outside the mouth interior's side walls (x=4 / 12).
     for z in (-9.2, -6.7, -4.2, -1.7):
-        e.append(box((3.95, 4.5, z), (4.85, 5.7, z + 0.9), T))
-        e.append(box((11.15, 4.5, z), (12.05, 5.7, z + 0.9), T))
+        for jaw_box in (((3.95, 4.5, z), (4.85, 5.7, z + 0.9), T), ((11.15, 4.5, z), (12.05, 5.7, z + 0.9), T)):
+            piece = box(*jaw_box)
+            piece["jaw"] = True
+            e.append(piece)
     return e
+
+def strip_jaw_tag(elements):
+    out = []
+    for piece in elements:
+        copy = dict(piece)
+        copy.pop("jaw", None)
+        out.append(copy)
+    return out
 
 def helmet_elements():
     e = skull_elements()
@@ -157,7 +173,12 @@ DISPLAY = {
 def model(elements, textures):
     tex = {k: TEXTURES[k] for k in textures}
     tex["particle"] = TEXTURES["bone"]
-    return {"gui_light": "front", "textures": tex, "display": DISPLAY, "elements": elements}
+    return {"gui_light": "front", "textures": tex, "display": DISPLAY, "elements": strip_jaw_tag(elements)}
+
+def placed_model(elements, textures):
+    tex = {k: TEXTURES[k] for k in textures}
+    tex["particle"] = TEXTURES["bone"]
+    return {"textures": tex, "elements": strip_jaw_tag(elements)}
 
 def main():
     textures()
@@ -167,7 +188,26 @@ def main():
         with open(os.path.join(MOD, name + ".json"), "w") as f:
             json.dump(model(elems, texs), f, indent=1)
             f.write("\n")
+    write_placed_models()
     print("ok")
+
+def write_placed_models():
+    """Floor/wall skull block models: particle-only blockstate plus the head and jaw cuboids for the renderer."""
+    block_mod = os.path.join(ROOT, "src/main/resources/assets/dinosaurs/models/block")
+    os.makedirs(block_mod, exist_ok=True)
+    elems = skull_elements()
+    head = [e for e in elems if not e.get("jaw")]
+    jaw = [e for e in elems if e.get("jaw")]
+    texs = ("bone", "jaw", "dark", "tooth")
+    with open(os.path.join(block_mod, "t_rex_skull.json"), "w") as f:
+        json.dump({"textures": {"particle": TEXTURES["bone"]}}, f, indent=1)
+        f.write("\n")
+    with open(os.path.join(block_mod, "t_rex_skull_head.json"), "w") as f:
+        json.dump(placed_model(head, texs), f, indent=1)
+        f.write("\n")
+    with open(os.path.join(block_mod, "t_rex_skull_jaw.json"), "w") as f:
+        json.dump(placed_model(jaw, texs), f, indent=1)
+        f.write("\n")
 
 if __name__ == "__main__":
     main()

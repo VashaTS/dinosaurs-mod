@@ -188,6 +188,10 @@ public class ClientSmokeTest implements ClientModInitializer {
 			trims();
 			return;
 		}
+		if (Boolean.getBoolean("dinosaurs.skullPlaceOnly")) {
+			skullPlacement();
+			return;
+		}
 		if (!Boolean.getBoolean("dinosaurs.update180Only")) {
 			megalodonCulling();
 		}
@@ -226,6 +230,7 @@ public class ClientSmokeTest implements ClientModInitializer {
 		}
 		clearMobs();
 		update180();
+		skullPlacement();
 		client(mc -> {
 			mc.options.hideGui = true;
 			mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -770,6 +775,58 @@ public class ClientSmokeTest implements ClientModInitializer {
 		cmd("tp @p 0.5 201 0.5 0 0");
 		waitTicks(10);
 		clearMobs();
+	}
+
+	// ---- 1.8.2: placeable T-Rex Skull (floor 16 directions, wall, redstone jaw)
+
+	private static void skullPlacement() {
+		cmd("gamemode creative @a");
+		cmd("gamerule doMobSpawning false");
+		cmd("time set noon");
+		cmd("weather clear");
+		cmd("forceload add -8 -8 8 8");
+		cmd("fill -6 200 -6 6 200 6 minecraft:grass_block");
+		cmd("fill -6 201 -6 6 206 6 minecraft:air");
+		cmd("setblock 0 201 3 dinosaurs:t_rex_skull[rotation=0]");
+		cmd("setblock 2 201 3 dinosaurs:t_rex_skull[rotation=4]");
+		cmd("setblock -2 201 3 dinosaurs:t_rex_skull[rotation=8]");
+		cmd("setblock 0 201 5 minecraft:stone");
+		cmd("setblock 0 202 5 minecraft:stone");
+		cmd("setblock 0 202 4 dinosaurs:t_rex_wall_skull[facing=north]");
+		cmd("setblock 3 201 5 dinosaurs:t_rex_skull[rotation=0,powered=true]");
+		cmd("setblock 4 201 5 minecraft:redstone_block");
+		boolean floor = computeServer(s -> s.overworld().getBlockState(new net.minecraft.core.BlockPos(0, 201, 3)).is(net.vsh33.dinosaurs.block.ModBlocks.T_REX_SKULL));
+		boolean wall = computeServer(s -> s.overworld().getBlockState(new net.minecraft.core.BlockPos(0, 202, 4)).is(net.vsh33.dinosaurs.block.ModBlocks.T_REX_WALL_SKULL));
+		check(floor, "floor T-Rex Skull placed");
+		check(wall, "wall T-Rex Skull placed");
+		cmd("tp @p 0.5 201 0.4 facing 0.5 201.6 3.5");
+		client(mc -> {
+			mc.options.hideGui = true;
+			mc.options.setCameraType(CameraType.FIRST_PERSON);
+		});
+		waitTicks(40);
+		shot("skull-floor-and-wall");
+		cmd("tp @p 0.5 201.2 2.2 facing 0.5 201.5 3.5");
+		waitTicks(10);
+		shot("skull-floor-close");
+		cmd("tp @p 0.5 202 2.4 facing 0.5 202.4 4.2");
+		waitTicks(10);
+		shot("skull-wall-close");
+		cmd("tp @p 3.5 201.3 2.6 facing 3.5 201.45 5.0");
+		waitTicks(20);
+		shot("skull-powered-jaw");
+		client(mc -> mc.options.hideGui = false);
+		cmd("item replace entity @p weapon.mainhand with dinosaurs:t_rex_skull");
+		cmd("tp @p 0.5 201 0.5 180 20");
+		waitTicks(10);
+		shot("skull-held-item");
+		cmd("gamemode survival @a");
+		cmd("item replace entity @p hotbar.0 with dinosaurs:t_rex_skull");
+		cmd("item replace entity @p hotbar.1 with dinosaurs:t_rex_skull_helmet");
+		client(mc -> mc.setScreen(new InventoryScreen(mc.player)));
+		waitTicks(10);
+		shot("skull-inventory");
+		client(mc -> mc.setScreen(null));
 	}
 
 	private static void look(float yaw, float pitch) {

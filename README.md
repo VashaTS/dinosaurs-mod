@@ -66,7 +66,8 @@ Book + leather alone is left free so it cannot clash with other mods' guide book
 (item tag `#dinosaurs:guide_book_trophies`) makes the recipe unique.
 
 **T-Rex Skull Helmet** (1.3.0) – the T. rex rarely drops a **T-Rex Skull** (only when killed by a player:
-4% of the time, 6/8/10% with Looting I/II/III). Craft it into a helmet you wear as a 3D T. rex skull, snout
+20% of the time, 30/40/50% with Looting I/II/III). Since 1.8.2 the skull can be placed on the floor (16 directions)
+or on a wall, like a Dragon Head; redstone makes the jaw chatter. Craft it into a helmet you wear as a 3D T. rex skull, snout
 forward, with teeth and eye sockets (on players, armor stands, mannequins and mobs alike). Better than netherite:
 
 | | T-Rex Skull Helmet | Netherite Helmet |
@@ -313,7 +314,8 @@ więc nie pojawiają się wszystkie w jednym miejscu.
   trofeum dinozaura: ząb, pazur, skóra lub grzebień). Każdy dinozaur z obrazkiem 3D, opisem, biomami i łupami,
   wszystkie receptury z klikalnymi składnikami oraz aktualne ustawienia pojawiania się.
 * **Nowe w 1.3.0: Hełm z czaszki tyranozaura** – tyranozaur zabity przez gracza rzadko upuszcza **czaszkę**
-  (4%, z Grabieżą I/II/III 6/8/10%). Czaszka + skóra + sztabka netherytu (bez kształtu) = hełm, który na głowie
+  (20%, z Grabieżą I/II/III 30/40/50%). Od 1.8.2 czaszkę można postawić na ziemi (16 kierunków) albo na ścianie,
+  jak smoczą głowę; redstone rusza szczęką. Czaszka + skóra + sztabka netherytu (bez kształtu) = hełm, który na głowie
   wygląda jak trójwymiarowa czaszka tyranozaura. Mocniejszy niż netherytowy (pancerz 4, twardość 3,5,
   odporność na odrzut 0,15, trwałość 506), odporny na ogień, naprawiany sztabką netherytu lub czaszką.
 * **Nowe w 1.4.0: Łuk z kości dinozaura** – duże dinozaury (tyranozaur, spinozaur, brachiozaur, triceratops,
