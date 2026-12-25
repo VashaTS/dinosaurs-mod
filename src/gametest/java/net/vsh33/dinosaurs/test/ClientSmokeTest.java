@@ -530,7 +530,7 @@ public class ClientSmokeTest implements ClientModInitializer {
 		cmd("setblock 0 202 5 minecraft:stone");
 		cmd("setblock 0 202 4 dinosaurs:t_rex_wall_skull[facing=north]");
 		cmd("setblock 3 201 5 dinosaurs:t_rex_skull[rotation=0,powered=true]");
-		cmd("setblock 3 202 5 minecraft:redstone_block");
+		cmd("setblock 3 200 5 minecraft:redstone_block");
 
 		cmd("tp @p 0.5 201 0.4 facing 0.5 201.6 3.5");
 		waitTicks(40);
@@ -544,9 +544,13 @@ public class ClientSmokeTest implements ClientModInitializer {
 		waitTicks(10);
 		shot("skull-wall-close");
 
-		cmd("tp @p 3.5 201.0 2.4 facing 3.5 201.35 5.0");
-		waitTicks(20);
+		// Side view of the powered skull so the jaw opening direction is visible.
+		cmd("tp @p 5.0 201 5.05");
+		look(90.0F, 28.0F);
+		waitTicks(8);
 		shot("skull-powered-jaw");
+		waitTicks(5);
+		shot("skull-powered-jaw-2");
 
 		client(mc -> mc.options.hideGui = false);
 		cmd("item replace entity @p weapon.mainhand with dinosaurs:t_rex_skull");
