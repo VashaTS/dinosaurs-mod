@@ -157,6 +157,8 @@ def helmet_elements():
     return e
 
 TEXTURES = {k: f"dinosaurs:item/t_rex_skull_{k}" for k in ("bone", "jaw", "dark", "tooth", "netherite", "leather")}
+# Placed skull models are block models: they must use the blocks atlas. Keep copies under textures/block.
+BLOCK_TEXTURES = {k: f"dinosaurs:block/t_rex_skull_{k}" for k in ("bone", "jaw", "dark", "tooth")}
 
 DISPLAY = {
     "gui": {"rotation": [15, 250, 0], "translation": [-2.6, 0.5, 0], "scale": [0.44, 0.44, 0.44]},
@@ -176,8 +178,8 @@ def model(elements, textures):
     return {"gui_light": "front", "textures": tex, "display": DISPLAY, "elements": strip_jaw_tag(elements)}
 
 def placed_model(elements, textures):
-    tex = {k: TEXTURES[k] for k in textures}
-    tex["particle"] = TEXTURES["bone"]
+    tex = {k: BLOCK_TEXTURES[k] for k in textures}
+    tex["particle"] = BLOCK_TEXTURES["bone"]
     return {"textures": tex, "elements": strip_jaw_tag(elements)}
 
 def main():
@@ -199,8 +201,16 @@ def write_placed_models():
     head = [e for e in elems if not e.get("jaw")]
     jaw = [e for e in elems if e.get("jaw")]
     texs = ("bone", "jaw", "dark", "tooth")
+    block_tex = os.path.join(ROOT, "src/main/resources/assets/dinosaurs/textures/block")
+    os.makedirs(block_tex, exist_ok=True)
+    for name in texs:
+        src = os.path.join(TEX, f"t_rex_skull_{name}.png")
+        dst = os.path.join(block_tex, f"t_rex_skull_{name}.png")
+        if os.path.exists(src):
+            with open(src, "rb") as inf, open(dst, "wb") as outf:
+                outf.write(inf.read())
     with open(os.path.join(block_mod, "t_rex_skull.json"), "w") as f:
-        json.dump({"textures": {"particle": TEXTURES["bone"]}}, f, indent=1)
+        json.dump({"textures": {"particle": BLOCK_TEXTURES["bone"]}}, f, indent=1)
         f.write("\n")
     with open(os.path.join(block_mod, "t_rex_skull_head.json"), "w") as f:
         json.dump(placed_model(head, texs), f, indent=1)
