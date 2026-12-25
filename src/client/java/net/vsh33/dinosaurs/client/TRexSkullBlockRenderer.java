@@ -89,7 +89,9 @@ public class TRexSkullBlockRenderer implements BlockEntityRenderer<TRexSkullBloc
 		float open = jawOpen(state.animation);
 		if (open != 0.0F) {
 			poseStack.translate(CENTER_X, HINGE_Y, HINGE_Z);
-			poseStack.rotate(Axis.XP, open);
+			// Block models are Y-up, so a positive X pitch lifts the snout. Negate it so the jaw opens downward
+			// by the same angle the Dragon Head uses on its Y-down entity model.
+			poseStack.rotate(Axis.XP, -open);
 			poseStack.translate(-CENTER_X, -HINGE_Y, -HINGE_Z);
 		}
 		submitModel(jaw, poseStack, collector, state);
