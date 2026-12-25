@@ -62,7 +62,8 @@ public class TRexSkullBlockRenderer implements BlockEntityRenderer<TRexSkullBloc
 		float open = jawOpen(blockEntity.getAnimation(partialTick));
 		if (open != 0.0F) {
 			poseStack.translate(CENTER_X, HINGE_Y, HINGE_Z);
-			poseStack.mulPose(Axis.XP.rotation(open));
+			// Block models are not Y-flipped like entity skulls, so a negative pitch opens the jaw downward.
+			poseStack.mulPose(Axis.XP.rotation(-open));
 			poseStack.translate(-CENTER_X, -HINGE_Y, -HINGE_Z);
 		}
 		renderModel(jaw, poseStack, bufferSource, packedLight, packedOverlay);

@@ -794,7 +794,7 @@ public class ClientSmokeTest implements ClientModInitializer {
 		cmd("setblock 0 202 5 minecraft:stone");
 		cmd("setblock 0 202 4 dinosaurs:t_rex_wall_skull[facing=north]");
 		cmd("setblock 3 201 5 dinosaurs:t_rex_skull[rotation=0,powered=true]");
-		cmd("setblock 4 201 5 minecraft:redstone_block");
+		cmd("setblock 3 200 5 minecraft:redstone_block");
 		boolean floor = computeServer(s -> s.overworld().getBlockState(new net.minecraft.core.BlockPos(0, 201, 3)).is(net.vsh33.dinosaurs.block.ModBlocks.T_REX_SKULL));
 		boolean wall = computeServer(s -> s.overworld().getBlockState(new net.minecraft.core.BlockPos(0, 202, 4)).is(net.vsh33.dinosaurs.block.ModBlocks.T_REX_WALL_SKULL));
 		check(floor, "floor T-Rex Skull placed");
@@ -812,9 +812,11 @@ public class ClientSmokeTest implements ClientModInitializer {
 		cmd("tp @p 0.5 202 2.4 facing 0.5 202.4 4.2");
 		waitTicks(10);
 		shot("skull-wall-close");
-		cmd("tp @p 3.5 201.3 2.6 facing 3.5 201.45 5.0");
+		cmd("gamemode spectator @a");
+		cmd("tp @p 0.8 200.15 5.5 -90 0");
 		waitTicks(20);
 		shot("skull-powered-jaw");
+		cmd("gamemode creative @a");
 		client(mc -> mc.options.hideGui = false);
 		cmd("item replace entity @p weapon.mainhand with dinosaurs:t_rex_skull");
 		cmd("tp @p 0.5 201 0.5 180 20");
