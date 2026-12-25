@@ -1,5 +1,5 @@
 {
  "textures": {
-  "particle": "dinosaurs:item/t_rex_skull_bone"
+  "particle": "dinosaurs:block/t_rex_skull_bone"
  }
 }
