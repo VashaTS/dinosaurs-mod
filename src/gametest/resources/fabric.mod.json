@@ -15,6 +15,7 @@
 			"net.vsh33.dinosaurs.test.ClawScreenshotTest",
 			"net.vsh33.dinosaurs.test.ArmorScreenshotTest",
 			"net.vsh33.dinosaurs.test.HelmetZFightScreenshotTest",
+			"net.vsh33.dinosaurs.test.SkullPlacementScreenshotTest",
 			"net.vsh33.dinosaurs.test.HelmetScreenshotTest",
 			"net.vsh33.dinosaurs.test.BowScreenshotTest",
 			"net.vsh33.dinosaurs.test.GuideBookScreenshotTest",
@@ -22,7 +23,8 @@
 		],
 		"fabric-gametest": [
 			"net.vsh33.dinosaurs.test.DinosaursServerTest",
-			"net.vsh33.dinosaurs.test.Update180ServerTest"
+			"net.vsh33.dinosaurs.test.Update180ServerTest",
+			"net.vsh33.dinosaurs.test.SkullPlacementServerTest"
 		]
 	},
 	"depends": {

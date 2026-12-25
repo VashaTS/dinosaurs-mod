@@ -2,6 +2,7 @@ package net.vsh33.dinosaurs.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -18,6 +19,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import java.util.function.Supplier;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.vsh33.dinosaurs.block.ModBlocks;
 import net.vsh33.dinosaurs.entity.Quetzalcoatlus;
 
 public class DinosaursClient implements ClientModInitializer {
@@ -25,6 +27,8 @@ public class DinosaursClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		TRexSkullModels.register();
+		BlockEntityRenderers.register(ModBlocks.T_REX_SKULL_ENTITY, TRexSkullBlockRenderer::new);
 		ModelLayerRegistry.registerModelLayer(T_REX_COLLAR, DinoCollarModel::createTRexCollar);
 		//        type                          layer                                  scale  shadow walk  swimmer
 		register(ModEntities.T_REX, "t_rex", DinoModelLayers::createTRex, 2.0F, 1.2F, 0.6F, false);
@@ -60,6 +64,7 @@ public class DinosaursClient implements ClientModInitializer {
 				lines.add(Component.translatable("item.dinosaurs.dinosaur_saddle.desc").withStyle(ChatFormatting.GRAY));
 			} else if (stack.getItem() == ModItems.T_REX_SKULL) {
 				lines.add(Component.translatable("item.dinosaurs.t_rex_skull.desc").withStyle(ChatFormatting.GRAY));
+				lines.add(Component.translatable("item.dinosaurs.t_rex_skull.desc2").withStyle(ChatFormatting.DARK_GRAY));
 			} else if (stack.getItem() == ModItems.T_REX_SKULL_HELMET) {
 				lines.add(Component.translatable("item.dinosaurs.t_rex_skull_helmet.desc").withStyle(ChatFormatting.GRAY));
 			} else if (stack.getItem() == ModItems.DRAGON_SKULL_HELMET) {
