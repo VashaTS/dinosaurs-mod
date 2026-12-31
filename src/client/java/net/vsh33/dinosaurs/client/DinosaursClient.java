@@ -96,6 +96,11 @@ public class DinosaursClient implements ClientModInitializer {
 			} else if (stack.getItem() == ModItems.DINOSAUR_CHESTPLATE || stack.getItem() == ModItems.DINOSAUR_LEGGINGS
 					|| stack.getItem() == ModItems.DINOSAUR_BOOTS) {
 				lines.add(Component.translatable("item.dinosaurs.dinosaur_armor.desc").withStyle(ChatFormatting.GRAY));
+			} else if (stack.getItem() == ModItems.QUETZALCOATLUS_ALTAR) {
+				lines.add(Component.translatable("item.dinosaurs.quetzalcoatlus_altar.desc").withStyle(ChatFormatting.GRAY));
+				lines.add(Component.translatable("item.dinosaurs.quetzalcoatlus_altar.desc2").withStyle(ChatFormatting.DARK_GRAY));
+			} else if (stack.getItem() == ModItems.SKY_OFFERING) {
+				lines.add(Component.translatable("item.dinosaurs.sky_offering.desc").withStyle(ChatFormatting.GRAY));
 			}
 		});
 	}
