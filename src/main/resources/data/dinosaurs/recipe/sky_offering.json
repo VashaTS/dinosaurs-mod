@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:salmon",
+    "minecraft:gold_ingot",
+    "dinosaurs:dinosaur_bones",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "dinosaurs:sky_offering"
+  }
+}
