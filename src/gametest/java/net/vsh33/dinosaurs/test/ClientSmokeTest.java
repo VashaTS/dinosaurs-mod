@@ -353,6 +353,24 @@ public class ClientSmokeTest implements ClientModInitializer {
 		waitTicks(10);
 		client(mc -> GuideBookScreen.assertContentsFit(mc.font, "zh_cn"));
 		check(true, "guide book contents fit in zh_cn");
+		java.util.concurrent.CompletableFuture<Void> deReload = computeClient(mc -> {
+			mc.getLanguageManager().setSelected("de_de");
+			mc.options.languageCode = "de_de";
+			return mc.reloadResourcePacks();
+		});
+		deReload.join();
+		waitTicks(10);
+		client(mc -> GuideBookScreen.assertContentsFit(mc.font, "de_de"));
+		check(true, "guide book contents fit in de_de");
+		java.util.concurrent.CompletableFuture<Void> frReload = computeClient(mc -> {
+			mc.getLanguageManager().setSelected("fr_fr");
+			mc.options.languageCode = "fr_fr";
+			return mc.reloadResourcePacks();
+		});
+		frReload.join();
+		waitTicks(10);
+		client(mc -> GuideBookScreen.assertContentsFit(mc.font, "fr_fr"));
+		check(true, "guide book contents fit in fr_fr");
 		java.util.concurrent.CompletableFuture<Void> enReload = computeClient(mc -> {
 			mc.getLanguageManager().setSelected("en_us");
 			mc.options.languageCode = "en_us";

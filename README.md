@@ -248,7 +248,7 @@ The weights go into the biomes' spawn lists, which the game builds when a world 
 re-join the world (or restart the server)**. The on/off switches work at once.
 
 With [Mod Menu](https://modrinth.com/mod/modmenu) **and** [Cloth Config](https://modrinth.com/mod/cloth-config)
-installed, the same settings are available in-game (Mods → Dinosaurs → config button), in English, Polish and Simplified Chinese:
+installed, the same settings are available in-game (Mods → Dinosaurs → config button), in English, Polish, Simplified Chinese, German and French:
 a *Spawning* tab (switches) and a *Spawn frequency* tab (global percentage slider and a weight slider per species).
 
 ## Optional integrations
@@ -265,7 +265,7 @@ None of them is required. (Baubles and Curios are Forge/NeoForge-only; Accessori
 
 ## Languages
 
-English, Polish and Simplified Chinese. Minecraft picks the language automatically from the game settings.
+English, Polish, Simplified Chinese, German and French. Minecraft picks the language automatically from the game settings.
 
 ## Requirements
 
