@@ -202,11 +202,14 @@ public class TriceratopsUpdateScreenshotTest implements FabricClientGameTest {
 			context.getInput().pressKey(options -> options.keyToggleGui);
 			context.waitTicks(5);
 
-			// 5. Guide book pages (English, then Polish).
+			// 5. Guide book pages (English, Polish, then Simplified Chinese).
 			book(context, "en");
 			setLanguage(context, "pl_pl");
 			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "pl_pl"));
 			book(context, "pl");
+			setLanguage(context, "zh_cn");
+			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "zh_cn"));
+			book(context, "zh");
 			setLanguage(context, "en_us");
 		}
 	}
