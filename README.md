@@ -35,32 +35,31 @@ carnivores are hostile, armoured or horned herbivores defend themselves, the oth
 hostile dinosaurs (T. rex, Velociraptor, Spinosaurus, Megalodon) do not target or attack you. If you attack
 one of them, *that* dinosaur may fight back; the others keep ignoring you.
 
-```
- string  gold ingot  string
- raptor  T-Rex tooth raptor
- claw                claw
-         megalodon
-         tooth
-```
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/string.png" width="54" height="54" title="String" alt="String"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/gold_ingot.png" width="54" height="54" title="Gold Ingot" alt="Gold Ingot"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/string.png" width="54" height="54" title="String" alt="String"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_amulet_of_dino_protection.png" width="99" height="162" title="Amulet of Dino Protection" alt="Amulet of Dino Protection"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/raptor_claw.png" width="54" height="54" title="Raptor Claw" alt="Raptor Claw"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/t_rex_tooth.png" width="54" height="54" title="T-Rex Tooth" alt="T-Rex Tooth"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/raptor_claw.png" width="54" height="54" title="Raptor Claw" alt="Raptor Claw"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/megalodon_tooth.png" width="54" height="54" title="Megalodon Tooth" alt="Megalodon Tooth"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+</table>
 
 **Dinosaur Saddle** – use it on a Triceratops to saddle it. Then use the Triceratops with an empty hand to
 ride it and steer with the movement keys (W/S/A/D). Sneak + use with an empty hand takes the saddle off.
 The saddle is saved with the mob and dropped when it dies.
 
-```
- brachiosaurus hide  leather                brachiosaurus hide
- string              parasaurolophus crest  string
-                     iron ingot
-```
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/brachiosaurus_hide.png" width="54" height="54" title="Brachiosaurus Hide" alt="Brachiosaurus Hide"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/parasaurolophus_crest.png" width="54" height="54" title="Parasaurolophus Crest" alt="Parasaurolophus Crest"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/brachiosaurus_hide.png" width="54" height="54" title="Brachiosaurus Hide" alt="Brachiosaurus Hide"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_dinosaur_saddle.png" width="99" height="162" title="Dinosaur Saddle" alt="Dinosaur Saddle"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/string.png" width="54" height="54" title="String" alt="String"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/saddle.png" width="54" height="54" title="Saddle" alt="Saddle"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/string.png" width="54" height="54" title="String" alt="String"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/iron_ingot.png" width="54" height="54" title="Iron Ingot" alt="Iron Ingot"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+</table>
 
 **Dinosaur Field Guide** (1.2.0) – an illustrated guide book. Right-click it to open: a clickable table of
 contents, a page for every dinosaur with a 3D picture (drag it to rotate), where it lives and what it drops,
 plus every item with its crafting grid (click an ingredient to jump to its page) and the current spawn settings.
 
-```
- shapeless: book + leather + any dinosaur trophy
- (T-Rex tooth, raptor claw, megalodon tooth, brachiosaurus hide or parasaurolophus crest)
-```
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/book.png" width="54" height="54" title="Book" alt="Book"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/leather.png" width="54" height="54" title="Leather" alt="Leather"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/trophy.png" width="54" height="54" title="Any dinosaur trophy (T-Rex Tooth, Raptor Claw, Megalodon Tooth, Brachiosaurus Hide, Parasaurolophus Crest or Triceratops Horn)" alt="Any dinosaur trophy (T-Rex Tooth, Raptor Claw, Megalodon Tooth, Brachiosaurus Hide, Parasaurolophus Crest or Triceratops Horn)"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_guide_book.png" width="99" height="162" title="Dinosaur Field Guide" alt="Dinosaur Field Guide"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+</table>
 
 Book + leather alone is left free so it cannot clash with other mods' guide books; the trophy
 (item tag `#dinosaurs:guide_book_trophies`) makes the recipe unique.
@@ -84,20 +83,30 @@ were raised to the set's values.
 Fire resistant like netherite, takes all helmet enchantments (`#minecraft:enchantable/head_armor`; not trimmable, a trim could not show on the 3D skull), repaired with a
 netherite ingot or another T-Rex Skull.
 
-```
- shapeless: T-Rex skull + leather + netherite ingot
-```
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/t_rex_skull.png" width="54" height="54" title="T-Rex Skull" alt="T-Rex Skull"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/leather.png" width="54" height="54" title="Leather" alt="Leather"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/netherite_ingot.png" width="54" height="54" title="Netherite Ingot" alt="Netherite Ingot"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_t_rex_skull_helmet.png" width="99" height="162" title="T-Rex Skull Helmet" alt="T-Rex Skull Helmet"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+</table>
 
 **Dinosaur Bone Bow** (1.4.0) – the seven large dinosaurs (T. rex, Spinosaurus, Brachiosaurus, Triceratops,
 Stegosaurus, Ankylosaurus, Parasaurolophus) now drop **Dinosaur Bones** instead of vanilla bones; Velociraptor,
 Pteranodon and Megalodon (a shark: cartilage, not dinosaur bone) keep vanilla bones. One Dinosaur Bones also crafts
-into 4 bone meal. Three of them upgrade a bow:
+into 4 bone meal.
 
-```
-  .  B  .     B = Dinosaur Bones
-  B  W  B     W = Bow
-  .  N  .     N = Netherite Ingot
-```
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_bone_meal_from_dinosaur_bones.png" width="99" height="162" title="Bone Meal x4" alt="Bone Meal x4"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+</table>
+
+Three of them upgrade a bow:
+
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_dinosaur_bone_bow.png" width="99" height="162" title="Dinosaur Bone Bow" alt="Dinosaur Bone Bow"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/bow.png" width="54" height="54" title="Bow" alt="Bow"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/netherite_ingot.png" width="54" height="54" title="Netherite Ingot" alt="Netherite Ingot"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+</table>
 
 | | Dinosaur Bone Bow | Bow |
 |---|---|---|
@@ -116,13 +125,19 @@ as the same fraction of durability.
 **Dinosaur Armor** (1.5.0) – an upgrade for netherite armor, made on the **smithing table**, like netherite from diamond.
 First craft the **Dinosaur Upgrade** smithing template:
 
-```
-  B  B  B     B = Dinosaur Bones
-  B  T  B     T = Netherite Upgrade smithing template
-  B  B  B
-```
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_dinosaur_upgrade_smithing_template.png" width="99" height="162" title="Dinosaur Upgrade" alt="Dinosaur Upgrade"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/netherite_upgrade_smithing_template.png" width="54" height="54" title="Smithing Template" alt="Smithing Template"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td></tr>
+</table>
 
 Like vanilla templates it is used up; 7 Dinosaur Bones + a Bone Block copy it (template on top, bone block in the middle: 2 templates).
+
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_upgrade_smithing_template.png" width="54" height="54" title="Dinosaur Upgrade" alt="Dinosaur Upgrade"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_dinosaur_upgrade_smithing_template_duplication.png" width="99" height="162" title="Dinosaur Upgrade x2" alt="Dinosaur Upgrade x2"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/bone_block.png" width="54" height="54" title="Bone Block" alt="Bone Block"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td></tr>
+</table>
 Then on the smithing table: Dinosaur Upgrade + netherite piece + trophy:
 
 | Netherite piece | Trophy (drop) | Result |
@@ -154,11 +169,11 @@ plates, segmented legs with knee caps and toe claws, with dark netherite between
 A clawed gauntlet: a netherite and leather glove with bone knuckle plates and three sharp claws sticking out of the
 knuckles. It is worn on the fist in first and third person (its own 3D model). Shaped recipe:
 
-```
-  C  T  C     C = Raptor Claw (Velociraptor), T = T-Rex Tooth (Tyrannosaurus Rex)
-  N  B  N     N = Netherite Ingot, B = Dinosaur Bones
-     S        S = Stick
-```
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/raptor_claw.png" width="54" height="54" title="Raptor Claw" alt="Raptor Claw"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/t_rex_tooth.png" width="54" height="54" title="T-Rex Tooth" alt="T-Rex Tooth"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/raptor_claw.png" width="54" height="54" title="Raptor Claw" alt="Raptor Claw"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_dinosaur_claw.png" width="99" height="162" title="Dinosaur Claw" alt="Dinosaur Claw"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/netherite_ingot.png" width="54" height="54" title="Netherite Ingot" alt="Netherite Ingot"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/netherite_ingot.png" width="54" height="54" title="Netherite Ingot" alt="Netherite Ingot"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/stick.png" width="54" height="54" title="Stick" alt="Stick"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+</table>
 
 It beats the netherite sword by what netherite beats diamond (durability, enchantability), hits much harder, but as
 a fist weapon it has a shorter reach:
@@ -181,11 +196,11 @@ enchantment (Sharpness, Sweeping Edge, Looting, Fire Aspect...), cuts cobwebs. F
 A studded leather collar with three T-Rex teeth. Carry the **Amulet of Dino Protection** (inventory or Trinkets
 necklace slot) and use the collar on a **Tyrannosaurus Rex**: the collar is used up and the T. rex becomes yours. Shaped recipe:
 
-```
-  T  T  T     T = T-Rex Tooth (Tyrannosaurus Rex)
-  L  B  L     L = Leather, B = Dinosaur Bones
-     C        C = Iron Chain
-```
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/t_rex_tooth.png" width="54" height="54" title="T-Rex Tooth" alt="T-Rex Tooth"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/t_rex_tooth.png" width="54" height="54" title="T-Rex Tooth" alt="T-Rex Tooth"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/t_rex_tooth.png" width="54" height="54" title="T-Rex Tooth" alt="T-Rex Tooth"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_dino_collar.png" width="99" height="162" title="Dino Collar" alt="Dino Collar"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/leather.png" width="54" height="54" title="Leather" alt="Leather"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/leather.png" width="54" height="54" title="Leather" alt="Leather"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/iron_chain.png" width="54" height="54" title="Iron Chain" alt="Iron Chain"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+</table>
 
 A collared T. rex (you can see the collar on its neck):
 
@@ -208,13 +223,19 @@ the Amulet of Dino Protection, then fly it with a Flying Saddle.
 
 **Altar core recipe** (not cheap: two Parasaurolophus Crests and a Gold Block):
 
-```
-  B  G  B     B = Dinosaur Bones
-  C  O  C     G = Gold Ingot, C = Parasaurolophus Crest
-  B  N  B     O = Bone Block, N = Gold Block
-```
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/gold_ingot.png" width="54" height="54" title="Gold Ingot" alt="Gold Ingot"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_quetzalcoatlus_altar.png" width="99" height="162" title="Quetzalcoatlus Altar" alt="Quetzalcoatlus Altar"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/parasaurolophus_crest.png" width="54" height="54" title="Parasaurolophus Crest" alt="Parasaurolophus Crest"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/bone_block.png" width="54" height="54" title="Bone Block" alt="Bone Block"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/parasaurolophus_crest.png" width="54" height="54" title="Parasaurolophus Crest" alt="Parasaurolophus Crest"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/gold_block.png" width="54" height="54" title="Block of Gold" alt="Block of Gold"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td></tr>
+</table>
 
 **Sky Offering** (shapeless): Raw Salmon + Gold Ingot + Dinosaur Bones + Feather.
+
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/salmon.png" width="54" height="54" title="Raw Salmon" alt="Raw Salmon"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/gold_ingot.png" width="54" height="54" title="Gold Ingot" alt="Gold Ingot"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/dinosaur_bones.png" width="54" height="54" title="Dinosaur Bones" alt="Dinosaur Bones"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/arrow.png" width="108" height="162" alt="crafted into"></td><td rowspan="3"><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/result_sky_offering.png" width="99" height="162" title="Sky Offering" alt="Sky Offering"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/feather.png" width="54" height="54" title="Feather" alt="Feather"></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td><td><img src="https://raw.githubusercontent.com/VashaTS/dinosaurs-mod/master/docs/recipes/slots/empty.png" width="54" height="54" alt=""></td></tr>
+</table>
 
 **Layout** (`A` = Quetzalcoatlus Altar, `B` = Bone Block):
 
