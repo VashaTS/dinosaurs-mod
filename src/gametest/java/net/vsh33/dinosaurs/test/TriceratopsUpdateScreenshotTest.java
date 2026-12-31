@@ -203,7 +203,7 @@ public class TriceratopsUpdateScreenshotTest implements FabricClientGameTest {
 			context.getInput().pressKey(options -> options.keyToggleGui);
 			context.waitTicks(5);
 
-			// 5. Guide book pages (English, Polish, then Simplified Chinese).
+			// 5. Guide book pages (English, Polish, Simplified Chinese, German, French).
 			book(context, "en");
 			setLanguage(context, "pl_pl");
 			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "pl_pl"));
@@ -211,6 +211,12 @@ public class TriceratopsUpdateScreenshotTest implements FabricClientGameTest {
 			setLanguage(context, "zh_cn");
 			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "zh_cn"));
 			book(context, "zh");
+			setLanguage(context, "de_de");
+			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "de_de"));
+			book(context, "de");
+			setLanguage(context, "fr_fr");
+			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "fr_fr"));
+			book(context, "fr");
 			setLanguage(context, "en_us");
 		}
 	}
