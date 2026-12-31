@@ -208,5 +208,19 @@
   "book.dinosaurs.item.claw_scythe": "Reach 4.25 (sword: 3). Every hit also cuts the mobs around the target. Sword enchantments; Sweeping Edge adds to the sweep.",
   "book.dinosaurs.item.flying_saddle": "On a tamed Quetzalcoatlus: W/S fly where you look, Jump up, Sprint down; it hovers when idle. No stamina, no fall damage. I: 9, II: 13, III: 17 blocks/s. Tier III is made with duration-3 rockets.",
   "book.dinosaurs.item.venom_sac": "35% of Dilophosaurus killed by a player drop one, more with Looting. 8 arrows around it: 8 Venom Arrows (Poison and Blindness).",
-  "book.dinosaurs.item.therizinosaurus_claw": "25% of Therizinosaurus killed by a player drop one, more with Looting. Two make a Claw Scythe; it also repairs it."
+  "book.dinosaurs.item.therizinosaurus_claw": "25% of Therizinosaurus killed by a player drop one, more with Looting. Two make a Claw Scythe; it also repairs it.",
+  "block.dinosaurs.quetzalcoatlus_altar": "Quetzalcoatlus Altar",
+  "item.dinosaurs.quetzalcoatlus_altar": "Quetzalcoatlus Altar",
+  "item.dinosaurs.quetzalcoatlus_altar.desc": "Core of a summoning altar. Build a 3x3 of Bone Blocks",
+  "item.dinosaurs.quetzalcoatlus_altar.desc2": "Put Bone Blocks on the four corners, then offer a Sky Offering",
+  "item.dinosaurs.sky_offering": "Sky Offering",
+  "item.dinosaurs.sky_offering.desc": "Use on a complete Quetzalcoatlus Altar to summon one",
+  "message.dinosaurs.altar.need_base": "The altar is incomplete: the core needs a 3x3 of Bone Blocks",
+  "message.dinosaurs.altar.need_pillars": "The altar is incomplete: put a Bone Block on each of the four corners",
+  "message.dinosaurs.altar.need_offering": "Right-click the altar with a Sky Offering",
+  "message.dinosaurs.altar.cooldown": "The altar is still recovering (%s s)",
+  "message.dinosaurs.altar.blocked": "Clear the space above the altar first",
+  "message.dinosaurs.altar.summoned": "A Quetzalcoatlus answers the offering!",
+  "book.dinosaurs.item.quetzalcoatlus_altar": "3x3 Bone Blocks, core in the centre, Bone Blocks on the four corners. Right-click with a Sky Offering to summon an untamed Quetzalcoatlus. 5 min cooldown.",
+  "book.dinosaurs.item.sky_offering": "Salmon + Gold Ingot + Dinosaur Bones + Feather. Offer it at a complete Quetzalcoatlus Altar. Then tame with fish and the amulet, and fly with a Flying Saddle."
 }

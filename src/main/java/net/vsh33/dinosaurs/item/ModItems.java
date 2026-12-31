@@ -30,6 +30,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.vsh33.dinosaurs.block.ModBlocks;
 import net.minecraft.sounds.SoundEvents;
@@ -234,6 +235,13 @@ public final class ModItems {
 
 	/** Illustrated field guide (Book + Leather + any dinosaur trophy). */
 	public static final Item GUIDE_BOOK = register("guide_book", GuideBookItem::new, new Item.Properties().stacksTo(16));
+
+	/** 1.9.0: offering consumed by a complete Quetzalcoatlus Altar. */
+	public static final Item SKY_OFFERING = register("sky_offering", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+	/** 1.9.0: core block of the summoning altar. */
+	public static final Item QUETZALCOATLUS_ALTAR = register("quetzalcoatlus_altar",
+			properties -> new BlockItem(ModBlocks.QUETZALCOATLUS_ALTAR, properties),
+			new Item.Properties().rarity(Rarity.RARE));
 
 	/** Creative tab icon only (Spinosaurus head); not listed in any tab. */
 	public static final Item TAB_ICON = registerHidden("tab_icon");
