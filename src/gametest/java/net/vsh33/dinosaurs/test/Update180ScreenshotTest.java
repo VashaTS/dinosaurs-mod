@@ -36,7 +36,7 @@ import net.vsh33.dinosaurs.recipe.RocketIngredient;
 /**
  * 1.8.0: the four new dinosaurs (Dilophosaurus with its frill spread, Pachycephalosaurus charging, Therizinosaurus,
  * Quetzalcoatlus), the Claw Scythe in hand and sweeping a group, riding a tier III Quetzalcoatlus in flight (speed measured on the
- * client), the new tooltips, recipes and guide book pages in English, Polish and Simplified Chinese.
+ * client), the new tooltips, recipes and guide book pages in English, Polish, Simplified Chinese, German and French.
  * Screenshots go to /workspace/dino-180 (-Pupdate180Shots=dir); -Pupdate180Only=true runs only this test.
  */
 public class Update180ScreenshotTest implements FabricClientGameTest {
@@ -96,6 +96,12 @@ public class Update180ScreenshotTest implements FabricClientGameTest {
 			setLanguage(context, "zh_cn");
 			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "zh_cn"));
 			book(context, "zh");
+			setLanguage(context, "de_de");
+			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "de_de"));
+			book(context, "de");
+			setLanguage(context, "fr_fr");
+			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "fr_fr"));
+			book(context, "fr");
 			setLanguage(context, "en_us");
 		}
 	}
