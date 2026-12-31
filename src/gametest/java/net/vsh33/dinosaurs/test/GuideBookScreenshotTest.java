@@ -18,7 +18,7 @@ import net.vsh33.dinosaurs.client.book.GuideBookScreen;
 
 /**
  * Screenshots of the dinosaur field guide (index, chapter lists, every dinosaur, items and settings)
- * in English and Polish, written to /workspace/dino-book/. Fails if any page text overflows.
+ * in English, Polish and Simplified Chinese, written to /workspace/dino-book/. Fails if any page text overflows.
  */
 public class GuideBookScreenshotTest implements FabricClientGameTest {
 	private static final Path OUT = Path.of(System.getProperty("dinosaurs.bookShots", "/workspace/dino-book"));
@@ -65,6 +65,11 @@ public class GuideBookScreenshotTest implements FabricClientGameTest {
 			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "pl_pl"));
 			crafting(context, server, "pl");
 			captureBook(context, "pl");
+
+			setLanguage(context, "zh_cn");
+			context.runOnClient(mc -> GuideBookScreen.assertContentsFit(mc.font, "zh_cn"));
+			crafting(context, server, "zh");
+			captureBook(context, "zh");
 		}
 	}
 
