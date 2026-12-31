@@ -114,32 +114,36 @@ dependencies {
 }
 
 
-// zh_cn.json must contain exactly the same keys as en_us.json, with matching format placeholders.
+// Translation files must contain exactly the same keys as en_us.json, with matching format placeholders.
 tasks.register("checkZhCnLangKeys") {
-	def enFile = layout.projectDirectory.file("src/main/resources/assets/dinosaurs/lang/en_us.json")
-	def zhFile = layout.projectDirectory.file("src/main/resources/assets/dinosaurs/lang/zh_cn.json")
+	def langDir = "src/main/resources/assets/dinosaurs/lang"
+	def enFile = layout.projectDirectory.file("${langDir}/en_us.json")
+	def locales = ["zh_cn", "de_de", "fr_fr"]
+	def localeFiles = locales.collect { layout.projectDirectory.file("${langDir}/${it}.json") }
 	inputs.file(enFile)
-	inputs.file(zhFile)
+	localeFiles.each { inputs.file(it) }
 	doLast {
 		def slurper = new groovy.json.JsonSlurper()
 		def en = slurper.parse(enFile.asFile)
-		def zh = slurper.parse(zhFile.asFile)
-		def missing = (en.keySet() - zh.keySet()).sort()
-		def extra = (zh.keySet() - en.keySet()).sort()
-		if (!missing.isEmpty() || !extra.isEmpty()) {
-			throw new GradleException("zh_cn.json keys must match en_us.json. Missing: ${missing}; extra: ${extra}")
-		}
 		def placeholder = ~/%(?:\d+\$)?[sd]|%%|§./
-		def bad = []
-		en.each { key, value ->
-			def enPh = (value.toString() =~ placeholder).collect { it }
-			def zhPh = (zh[key].toString() =~ placeholder).collect { it }
-			if (enPh != zhPh) {
-				bad << "${key}: en=${enPh} zh=${zhPh}"
+		locales.eachWithIndex { locale, i ->
+			def other = slurper.parse(localeFiles[i].asFile)
+			def missing = (en.keySet() - other.keySet()).sort()
+			def extra = (other.keySet() - en.keySet()).sort()
+			if (!missing.isEmpty() || !extra.isEmpty()) {
+				throw new GradleException("${locale}.json keys must match en_us.json. Missing: ${missing}; extra: ${extra}")
 			}
-		}
-		if (!bad.isEmpty()) {
-			throw new GradleException("zh_cn.json placeholders must match en_us.json:\n  " + bad.join("\n  "))
+			def bad = []
+			en.each { key, value ->
+				def enPh = (value.toString() =~ placeholder).collect { it }
+				def otherPh = (other[key].toString() =~ placeholder).collect { it }
+				if (enPh != otherPh) {
+					bad << "${key}: en=${enPh} ${locale}=${otherPh}"
+				}
+			}
+			if (!bad.isEmpty()) {
+				throw new GradleException("${locale}.json placeholders must match en_us.json:\n  " + bad.join("\n  "))
+			}
 		}
 	}
 }
