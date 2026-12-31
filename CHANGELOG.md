@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.3
+
+* **Simplified Chinese translation** (`zh_cn.json`): every item, block, entity, spawn egg, tooltip, chat message,
+  advancement, creative tab, Cloth Config / Mod Menu label, and guide book page. A build check fails if `zh_cn.json`
+  does not have exactly the same keys as `en_us.json`.
+* The Polish T-Rex Skull guide book page was shortened so it still fits on the page after the 1.8.2 placement text.
+
 ## 1.8.2
 
 * **The T-Rex Skull can be placed**, like a Dragon Head. The item id stays `dinosaurs:t_rex_skull`, so skulls already in

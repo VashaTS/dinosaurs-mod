@@ -76,6 +76,39 @@ processResources {
 	}
 }
 
+// zh_cn.json must contain exactly the same keys as en_us.json, with matching format placeholders.
+tasks.register("checkZhCnLangKeys") {
+	def enFile = layout.projectDirectory.file("src/main/resources/assets/dinosaurs/lang/en_us.json")
+	def zhFile = layout.projectDirectory.file("src/main/resources/assets/dinosaurs/lang/zh_cn.json")
+	inputs.file(enFile)
+	inputs.file(zhFile)
+	doLast {
+		def slurper = new groovy.json.JsonSlurper()
+		def en = slurper.parse(enFile.asFile)
+		def zh = slurper.parse(zhFile.asFile)
+		def missing = (en.keySet() - zh.keySet()).sort()
+		def extra = (zh.keySet() - en.keySet()).sort()
+		if (!missing.isEmpty() || !extra.isEmpty()) {
+			throw new GradleException("zh_cn.json keys must match en_us.json. Missing: ${missing}; extra: ${extra}")
+		}
+		def placeholder = ~/%(?:\d+\$)?[sd]|%%|§./
+		def bad = []
+		en.each { key, value ->
+			def enPh = (value.toString() =~ placeholder).collect { it }
+			def zhPh = (zh[key].toString() =~ placeholder).collect { it }
+			if (enPh != zhPh) {
+				bad << "${key}: en=${enPh} zh=${zhPh}"
+			}
+		}
+		if (!bad.isEmpty()) {
+			throw new GradleException("zh_cn.json placeholders must match en_us.json:\n  " + bad.join("\n  "))
+		}
+	}
+}
+
+tasks.named("check").configure { dependsOn("checkZhCnLangKeys") }
+tasks.named("processResources").configure { dependsOn("checkZhCnLangKeys") }
+
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
 }
