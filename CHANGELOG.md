@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.1
+
+* **German and French translations** (`de_de.json`, `fr_fr.json`): every item, block, entity, spawn egg, tooltip, chat
+  and action-bar message (including the Quetzalcoatlus Altar), advancement, creative tab, Cloth Config / Mod Menu label,
+  and guide book page. Vanilla concepts use official Minecraft German and French terms. The build check that compares
+  `zh_cn.json` with `en_us.json` now also checks `de_de.json` and `fr_fr.json`.
+
 ## 1.9.0
 
 * **Simplified Chinese translation** (`zh_cn.json`): every item, block, entity, spawn egg, tooltip, chat message,
