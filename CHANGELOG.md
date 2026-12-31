@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.9.0
+
+* **Simplified Chinese translation** (`zh_cn.json`): every item, block, entity, spawn egg, tooltip, chat message,
+  advancement, creative tab, Cloth Config / Mod Menu label, and guide book page. A build check fails if `zh_cn.json`
+  does not have exactly the same keys as `en_us.json`.
+* The Polish T-Rex Skull guide book page was shortened so it still fits on the page after the 1.8.2 placement text.
+* **Quetzalcoatlus Altar**: a survival multiblock that summons an untamed adult Quetzalcoatlus.
+  * Craft the core from Dinosaur Bones, a Gold Ingot, two Parasaurolophus Crests, a Bone Block and a Gold Block.
+  * Build a 3×3 of Bone Blocks with the core in the centre, then put a Bone Block on each of the four corners.
+  * Craft a **Sky Offering** (Salmon + Gold Ingot + Dinosaur Bones + Feather) and right-click the core with it.
+    The offering is consumed, particles and a beacon sound play, and a Quetzalcoatlus appears above the altar.
+    Tame it with fish while carrying the Amulet of Dino Protection, then fly it with a Flying Saddle.
+  * Incomplete structures show an action-bar hint. Each altar has a 5 minute cooldown.
+  * Guide book pages, tooltips, English / Polish / Simplified Chinese.
+
 ## 1.8.2
 
 * **The T-Rex Skull can be placed**, like a Dragon Head. The item id stays `dinosaurs:t_rex_skull`, so skulls already in

@@ -23,6 +23,17 @@ public final class ModBlocks {
 			BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			Dinosaurs.id("t_rex_skull"),
 			BlockEntityType.Builder.of(TRexSkullBlockEntity::new, T_REX_SKULL, T_REX_WALL_SKULL).build(null));
+	/** 1.9.0: core of the Quetzalcoatlus summoning altar. */
+	public static final Block QUETZALCOATLUS_ALTAR = register("quetzalcoatlus_altar", QuetzalcoatlusAltarBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.SAND)
+					.strength(2.5F, 6.0F)
+					.requiresCorrectToolForDrops()
+					.sound(SoundType.STONE));
+	public static final BlockEntityType<QuetzalcoatlusAltarBlockEntity> QUETZALCOATLUS_ALTAR_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			Dinosaurs.id("quetzalcoatlus_altar"),
+			BlockEntityType.Builder.of(QuetzalcoatlusAltarBlockEntity::new, QUETZALCOATLUS_ALTAR).build(null));
 
 	private static BlockBehaviour.Properties skullProperties() {
 		return BlockBehaviour.Properties.of()

@@ -204,6 +204,13 @@ public final class GuideBookContents {
 		RecipeGrid flying1 = flyingSaddleRecipe(1);
 		RecipeGrid flying2 = flyingSaddleRecipe(2);
 		RecipeGrid venomArrows = shapedStacks(ModItems.venomArrows(8), arrowsAround(new ItemStack(ModItems.VENOM_SAC)));
+		RecipeGrid altar = shaped(new ItemStack(ModItems.QUETZALCOATLUS_ALTAR),
+				ModItems.DINOSAUR_BONES, Items.GOLD_INGOT, ModItems.DINOSAUR_BONES,
+				ModItems.PARASAUROLOPHUS_CREST, Items.BONE_BLOCK, ModItems.PARASAUROLOPHUS_CREST,
+				ModItems.DINOSAUR_BONES, Items.GOLD_BLOCK, ModItems.DINOSAUR_BONES);
+		RecipeGrid offering = shapeless(new ItemStack(ModItems.SKY_OFFERING),
+				List.of(new ItemStack(Items.SALMON)), List.of(new ItemStack(Items.GOLD_INGOT)),
+				List.of(new ItemStack(ModItems.DINOSAUR_BONES)), List.of(new ItemStack(Items.FEATHER)));
 		Entry flyingSaddle = new Entry("flying_saddle", new ItemStack(ModItems.FLYING_SADDLE), Component.translatable("book.dinosaurs.title.flying_saddle"),
 				Component.translatable("book.dinosaurs.item.flying_saddle"), null, null, List.of(), List.of(flying1, flying2),
 				List.of(), List.of(), List.of(ModItems.FLYING_SADDLE_II, ModItems.FLYING_SADDLE_III));
@@ -222,6 +229,8 @@ public final class GuideBookContents {
 				item("dinosaur_claw", ModItems.DINOSAUR_CLAW, List.of(claw), List.of(), clawStats()),
 				item("claw_scythe", ModItems.CLAW_SCYTHE, List.of(scythe), List.of(), scytheStats()),
 				flyingSaddle,
+				item("quetzalcoatlus_altar", ModItems.QUETZALCOATLUS_ALTAR, List.of(altar), List.of()),
+				item("sky_offering", ModItems.SKY_OFFERING, List.of(offering), List.of()),
 				// Bone meal (1 -> 4) is named in the text; three grids do not fit on one page.
 				item("dinosaur_bones", ModItems.DINOSAUR_BONES, List.of(boneBow, upgrade), BONE_DROPPERS),
 				item("t_rex_tooth", ModItems.T_REX_TOOTH, List.of(amulet, claw), List.of(ModEntities.T_REX)),

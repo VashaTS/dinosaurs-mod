@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "dinosaurs:dinosaur_bones"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "dinosaurs:parasaurolophus_crest"
+    },
+    "O": {
+      "item": "minecraft:bone_block"
+    },
+    "N": {
+      "item": "minecraft:gold_block"
+    }
+  },
+  "pattern": [
+    "BGB",
+    "COC",
+    "BNB"
+  ],
+  "result": {
+    "id": "dinosaurs:quetzalcoatlus_altar"
+  }
+}
