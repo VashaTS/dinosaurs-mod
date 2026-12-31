@@ -208,9 +208,9 @@ public class ClientSmokeTest implements ClientModInitializer {
 		}
 		check(computeServer(s -> s.getRecipeManager().byKey(Dinosaurs.id("guide_book")).isPresent()), "guide book recipe loaded");
 		long recipes = computeServer(s -> s.getRecipeManager().getRecipes().stream().filter(r -> r.id().getNamespace().equals("dinosaurs")).count());
-		check(recipes == 20, "dinosaurs recipes loaded: " + recipes);
+		check(recipes == 22, "dinosaurs recipes loaded: " + recipes);
 		long adv = computeServer(s -> s.getAdvancements().getAllAdvancements().stream().filter(a -> a.id().getNamespace().equals("dinosaurs")).count());
-		check(adv == 23, "dinosaurs advancements loaded: " + adv);
+		check(adv == 25, "dinosaurs advancements loaded: " + adv);
 		cmd("time set noon");
 		cmd("weather clear");
 		cmd("gamerule doMobSpawning false");
@@ -348,6 +348,22 @@ public class ClientSmokeTest implements ClientModInitializer {
 			GuideBookScreen.assertContentsFit(mc.font, mc.options.languageCode);
 		});
 		check(true, "guide book contents fit");
+		java.util.concurrent.CompletableFuture<Void> zhReload = computeClient(mc -> {
+			mc.getLanguageManager().setSelected("zh_cn");
+			mc.options.languageCode = "zh_cn";
+			return mc.reloadResourcePacks();
+		});
+		zhReload.join();
+		waitTicks(10);
+		client(mc -> GuideBookScreen.assertContentsFit(mc.font, "zh_cn"));
+		check(true, "guide book contents fit in zh_cn");
+		java.util.concurrent.CompletableFuture<Void> enReload = computeClient(mc -> {
+			mc.getLanguageManager().setSelected("en_us");
+			mc.options.languageCode = "en_us";
+			return mc.reloadResourcePacks();
+		});
+		enReload.join();
+		waitTicks(10);
 		client(mc -> mc.setScreen(new GuideBookScreen()));
 		waitTicks(10);
 		check(computeClient(mc -> mc.screen instanceof GuideBookScreen), "guide book screen open");
