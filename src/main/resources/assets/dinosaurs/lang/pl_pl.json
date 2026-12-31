@@ -207,5 +207,19 @@
   "book.dinosaurs.item.claw_scythe": "Zasięg 4,25 (miecz: 3). Każdy cios tnie też moby wokół celu. Zaklęcia miecza; Szerokie ostrze wzmacnia cięcie.",
   "book.dinosaurs.item.flying_saddle": "Na oswojonym quetzalcoatlusie: W/S lot tam, gdzie patrzysz, skok w górę, sprint w dół; bez ruchu wisi w miejscu. Bez staminy i obrażeń od upadku. I: 9, II: 13, III: 17 bloków/s. Poziom III wymaga rakiet o czasie lotu 3.",
   "book.dinosaurs.item.venom_sac": "Wypada z 35% dilofozaurów zabitych przez gracza, więcej z Grabieżą. 8 strzał wokół niego: 8 jadowitych strzał (trucizna i ślepota).",
-  "book.dinosaurs.item.therizinosaurus_claw": "Wypada z 25% terizinozaurów zabitych przez gracza, więcej z Grabieżą. Z dwóch powstaje kosa z pazurów; naprawia ją."
+  "book.dinosaurs.item.therizinosaurus_claw": "Wypada z 25% terizinozaurów zabitych przez gracza, więcej z Grabieżą. Z dwóch powstaje kosa z pazurów; naprawia ją.",
+  "block.dinosaurs.quetzalcoatlus_altar": "Ołtarz quetzalcoatlusa",
+  "item.dinosaurs.quetzalcoatlus_altar": "Ołtarz quetzalcoatlusa",
+  "item.dinosaurs.quetzalcoatlus_altar.desc": "Rdzeń ołtarza przywołania. Zbuduj 3x3 z bloków kości",
+  "item.dinosaurs.quetzalcoatlus_altar.desc2": "Na czterech rogach postaw bloki kości i złóż Niebiańską ofiarę",
+  "item.dinosaurs.sky_offering": "Niebiańska ofiara",
+  "item.dinosaurs.sky_offering.desc": "Użyj na ukończonym ołtarzu, by przywołać quetzalcoatlusa",
+  "message.dinosaurs.altar.need_base": "Ołtarz nieukończony: rdzeń wymaga 3x3 z bloków kości",
+  "message.dinosaurs.altar.need_pillars": "Ołtarz nieukończony: postaw blok kości na każdym z czterech rogów",
+  "message.dinosaurs.altar.need_offering": "Kliknij ołtarz PPM, trzymając Niebiańską ofiarę",
+  "message.dinosaurs.altar.cooldown": "Ołtarz jeszcze odpoczywa (%s s)",
+  "message.dinosaurs.altar.blocked": "Najpierw oczyść miejsce nad ołtarzem",
+  "message.dinosaurs.altar.summoned": "Quetzalcoatlus odpowiada na ofiarę!",
+  "book.dinosaurs.item.quetzalcoatlus_altar": "3x3 z bloków kości, rdzeń pośrodku, bloki kości na czterech rogach. PPM z Niebiańską ofiarą przywołuje nieoswojonego quetzalcoatlusa. Odnowienie 5 min.",
+  "book.dinosaurs.item.sky_offering": "Łosoś + sztabka złota + kości dinozaura + pióro. Złóż na ukończonym ołtarzu. Potem oswój rybami i amuletem, lataj z latającym siodłem."
 }

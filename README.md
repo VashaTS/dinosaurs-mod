@@ -201,6 +201,34 @@ Without the amulet the collar does nothing; only the T. rex takes a collar, and 
 Advancements: *Dino Whisperer* (get the amulet), *Who's a Good Rex?* (collar a T. rex) and *Three Horns, One Rider*
 (ride a Triceratops).
 
+### Quetzalcoatlus Altar (1.9.0)
+
+A survival multiblock that summons an untamed adult **Quetzalcoatlus**. Tame it afterwards with fish while carrying
+the Amulet of Dino Protection, then fly it with a Flying Saddle.
+
+**Altar core recipe** (not cheap: two Parasaurolophus Crests and a Gold Block):
+
+```
+  B  G  B     B = Dinosaur Bones
+  C  O  C     G = Gold Ingot, C = Parasaurolophus Crest
+  B  N  B     O = Bone Block, N = Gold Block
+```
+
+**Sky Offering** (shapeless): Raw Salmon + Gold Ingot + Dinosaur Bones + Feather.
+
+**Layout** (`A` = Quetzalcoatlus Altar, `B` = Bone Block):
+
+```
+Ground layer (Y), top view:     Corner pillars (Y+1):
+  B B B                           B . B
+  B A B                           . . .
+  B B B                           B . B
+```
+
+Right-click the core with a Sky Offering. The offering is consumed, particles and a sound play, and a Quetzalcoatlus
+appears above the altar. If the structure is incomplete, an action-bar message says what is missing. Each altar then
+waits 5 minutes before it can summon again. The core is mined with a pickaxe and drops itself.
+
 ## Configuration
 
 `config/dinosaurs.json` (created on first start):
