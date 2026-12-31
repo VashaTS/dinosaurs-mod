@@ -24,7 +24,8 @@
 		"fabric-gametest": [
 			"net.vsh33.dinosaurs.test.DinosaursServerTest",
 			"net.vsh33.dinosaurs.test.Update180ServerTest",
-			"net.vsh33.dinosaurs.test.SkullPlacementServerTest"
+			"net.vsh33.dinosaurs.test.SkullPlacementServerTest",
+			"net.vsh33.dinosaurs.test.AltarServerTest"
 		]
 	},
 	"depends": {

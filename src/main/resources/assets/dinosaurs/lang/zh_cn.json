@@ -207,5 +207,19 @@
   "book.dinosaurs.item.claw_scythe": "触及4.25（剑为3）。每次攻击还会砍到目标周围的生物。可附魔剑的魔咒；横扫之刃会加强横扫。",
   "book.dinosaurs.item.flying_saddle": "骑上已驯服的风神翼龙：W/S朝视线飞，跳跃上升，疾跑下降；无输入时悬停。无摔落伤害。I：9，II：13，III：17格/秒。III级用飞行时间3的烟花火箭合成。",
   "book.dinosaurs.item.venom_sac": "玩家击杀的双脊龙有35%掉落，抢夺可增加。周围放8支箭：得到8支毒箭（中毒与失明）。",
-  "book.dinosaurs.item.therizinosaurus_claw": "玩家击杀的镰刀龙有25%掉落，抢夺可增加。两只可合成爪镰，也可用来修复。"
+  "book.dinosaurs.item.therizinosaurus_claw": "玩家击杀的镰刀龙有25%掉落，抢夺可增加。两只可合成爪镰，也可用来修复。",
+  "block.dinosaurs.quetzalcoatlus_altar": "风神翼龙祭坛",
+  "item.dinosaurs.quetzalcoatlus_altar": "风神翼龙祭坛",
+  "item.dinosaurs.quetzalcoatlus_altar.desc": "召唤祭坛核心。用骨块铺成3x3",
+  "item.dinosaurs.quetzalcoatlus_altar.desc2": "四角再放骨块，然后献上天空祭品",
+  "item.dinosaurs.sky_offering": "天空祭品",
+  "item.dinosaurs.sky_offering.desc": "对完整的风神翼龙祭坛使用即可召唤",
+  "message.dinosaurs.altar.need_base": "祭坛尚未完成：核心周围需要3x3骨块",
+  "message.dinosaurs.altar.need_pillars": "祭坛尚未完成：四个角上各放一块骨块",
+  "message.dinosaurs.altar.need_offering": "手持天空祭品右键祭坛",
+  "message.dinosaurs.altar.cooldown": "祭坛仍在恢复（%s秒）",
+  "message.dinosaurs.altar.blocked": "请先清理祭坛上方的空间",
+  "message.dinosaurs.altar.summoned": "风神翼龙回应了祭品！",
+  "book.dinosaurs.item.quetzalcoatlus_altar": "3x3骨块，核心居中，四角再放骨块。手持天空祭品右键可召唤未驯服的风神翼龙。冷却5分钟。",
+  "book.dinosaurs.item.sky_offering": "鲑鱼+金锭+恐龙骨头+羽毛。在完整祭坛上献祭。再用鱼和护身符驯服，装上飞行鞍即可飞行。"
 }
