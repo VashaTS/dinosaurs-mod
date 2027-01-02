@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.2
+
+* **Guide book links fixed on Minecraft 26.3 and 26.4**: the Contents links on the front page, the entries in the
+  chapter lists, the recipe and drop cross-links, and the Home and Back buttons did not react to left clicks; only the
+  next/previous page buttons worked. Since 26.3 the left mouse button is reported as button 1 (SDL) instead of 0, and the
+  guide book still checked for 0.
+  Minecraft 26.2, 1.21.1 and 1.20.1 were not affected.
+
 ## 1.9.1
 
 * **German and French translations** (`de_de.json`, `fr_fr.json`): every item, block, entity, spawn egg, tooltip, chat

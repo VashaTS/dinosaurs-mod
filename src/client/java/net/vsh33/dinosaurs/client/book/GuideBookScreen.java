@@ -845,7 +845,9 @@ public class GuideBookScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
-		if (event.button() == 0) {
+		// Minecraft 26.3 switched to SDL mouse buttons, where the left button is 1 (it was 0 with GLFW).
+		// Checking for 0 made every link, Home and Back ignore real left clicks; only the vanilla page buttons worked.
+		if (event.button() == 1) {
 			if (this.picX1 > this.picX0 && event.x() >= this.picX0 && event.x() < this.picX1 && event.y() >= this.picY0 && event.y() < this.picY1) {
 				this.draggingPicture = true;
 				return true;
